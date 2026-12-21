@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+<title>AI 每日精选 · 2026-12-21</title>
+<style>
+:root {
+  --bg: #f3f5f9; --card: #ffffff; --text: #1f2937; --muted: #6b7280;
+  --border: #e5e7eb; --link: #1d4ed8; --chip-bg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1420; --card: #171e2e; --text: #e5e7eb; --muted: #9ca3af;
+    --border: #2a3447; --link: #8ab4ff; --chip-bg: #171e2e;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  line-height: 1.65; padding-bottom: 60px;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+
+/* ---------- 头部 ---------- */
+.hero {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #db2777 120%);
+  color: #fff; padding: 44px 0 36px; margin-bottom: 18px;
+}
+.hero h1 { font-size: 30px; letter-spacing: .5px; }
+.hero .sub { opacity: .92; margin-top: 6px; font-size: 15px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.stat-chip {
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+  border-radius: 10px; padding: 8px 16px; backdrop-filter: blur(4px);
+}
+.stat-chip b { font-size: 19px; margin-right: 6px; }
+.stat-chip span { font-size: 13px; opacity: .9; }
+
+/* ---------- 分类导航 ---------- */
+nav.cats {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg); padding: 12px 0; border-bottom: 1px solid var(--border);
+}
+/* 分类 chip 行与筛选工具条各占一行（避免工具条遮挡分类 chip）；
+   工具条整体靠右，窄屏自动换行 */
+.chips { display: flex; flex-wrap: nowrap; gap: 7px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 4px; }
+.chips.wrap { flex-wrap: wrap; overflow: visible; }   /* 今日热词：换行完整显示，不被裁切 */
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--chip-bg); border: 1px solid var(--border);
+  border-radius: 999px; padding: 5px 12px; font-size: 13px; color: var(--text);
+  white-space: nowrap; flex-shrink: 0;
+}
+.chip:hover { text-decoration: none; border-color: #6366f1; }
+.chip .n { color: var(--muted); font-size: 12px; }
+.chip.kw { cursor: pointer; }
+.chip.kw:hover { border-color: #6366f1; color: #6366f1; }
+.chip.kw.active { background: #6366f1; border-color: #6366f1; color: #fff; }
+.chip.kw.active .n { color: #fff; }
+
+/* ---------- 板块 ---------- */
+section { margin-top: 34px; scroll-margin-top: 130px; }
+.sec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; cursor: pointer; user-select: none; }
+.sec-head h2 { font-size: 21px; transition: color .15s ease; }
+.sec-head:hover h2 { color: var(--link); }
+.sec-head .toggle { font-size: 13px; color: var(--muted); transition: transform .15s ease; flex: none; }
+section.collapsed .sec-head .toggle { transform: rotate(-90deg); }
+section.collapsed .sec-head { margin-bottom: 0; }
+section.collapsed > .container > *:not(.sec-head) { display: none; }
+.sec-badge {
+  font-size: 12.5px; color: #fff; border-radius: 999px; padding: 2px 11px;
+}
+.sec-line { flex: 1; height: 1px; background: var(--border); }
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 18px; margin-bottom: 10px; transition: box-shadow .15s ease, transform .15s ease;
+}
+.card:hover { box-shadow: 0 6px 22px rgba(30,41,59,.12); transform: translateY(-1px); }
+/* 超出封顶、默认隐藏的卡片：点「加载更多」移除 .beyond 后展开 */
+.card.beyond { display: none; }
+.more-btn {
+  display: block; margin: 6px auto 14px; padding: 8px 18px; cursor: pointer;
+  font-size: 13.5px; color: var(--link); background: var(--chip-bg);
+  border: 1px solid var(--border); border-radius: 20px;
+}
+.more-btn:hover { border-color: var(--link); }
+.card .title { font-size: 16.5px; font-weight: 600; }
+.card .title a { color: var(--text); }
+.card .title a:hover { color: var(--link); }
+.card p.sum { color: var(--muted); font-size: 14px; margin-top: 6px; }
+/* 亮点面板：一句话说明模型/智能体优势（不复述下载数，避免与 meta 重复） */
+.hl-box { margin: 9px 0 2px; font-size: 13px; line-height: 1.6; color: var(--text);
+          background: var(--bg); border: 1px solid var(--border);
+          border-left: 3px solid var(--cat, var(--link));
+          border-radius: 8px; padding: 6px 12px; }
+.hl-box .hl-tag { color: var(--cat, var(--link)); font-weight: 700; margin-right: 7px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px;
+        font-size: 12.5px; color: var(--muted); }
+.tag { color: #fff; border-radius: 6px; padding: 1px 9px; font-size: 12px; }
+.score-wrap { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.bar { width: 64px; height: 5px; border-radius: 99px; background: var(--border); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 99px;
+         background: linear-gradient(90deg,#f97316,#ef4444); }
+.score-num { color: #ef4444; font-weight: 700; }
+
+/* ---------- 精选区 ---------- */
+.top-item { display: flex; gap: 16px; }
+.rank {
+  flex: none; width: 40px; height: 40px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 17px; color: #fff;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+}
+.rank.r2 { background: linear-gradient(135deg, #64748b, #94a3b8); }
+.rank.r3 { background: linear-gradient(135deg, #b45309, #d97706); }
+
+.note { color: var(--muted); font-size: 12.5px; margin: 4px 0 10px 2px; }
+footer { margin-top: 48px; text-align: center; color: var(--muted); font-size: 12.5px; }
+footer hr { border: none; border-top: 1px solid var(--border); margin-bottom: 14px; }
+
+/* ---------- 报告索引页 ---------- */
+.index-card { background: var(--card); border: 1px solid var(--border);
+              border-radius: 12px; padding: 14px 20px; margin-bottom: 10px;
+              display: flex; justify-content: space-between; align-items: center; }
+
+/* ---------- 今日综述 / 热词 ---------- */
+.brief-card { border-left: 4px solid #7c3aed; }
+.brief-card p.body { margin-top: 10px; font-size: 14.5px; }
+
+/* ---------- 相关报道折叠块 ---------- */
+details.rel { margin-top: 8px; font-size: 13px; color: var(--muted); }
+details.rel summary { cursor: pointer; user-select: none; }
+details.rel ul { margin: 6px 0 2px 18px; }
+details.rel li { margin-bottom: 4px; list-style: disc; }
+
+.meta .gain { color: #f59e0b; font-weight: 600; }
+.srclink { color: var(--muted); text-decoration: none; }
+.srclink:hover { color: var(--link); text-decoration: underline; }
+
+/* ---------- 工具栏：信源下拉筛选 / 关键词搜索 ---------- */
+.toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 10px; padding: 8px 0 4px; flex: 0 0 100%; }
+.sel, .qbox { flex: none; border: 1px solid var(--border); border-radius: 10px;
+        background: var(--chip-bg); color: var(--text); padding: 6px 10px; font-size: 13px;
+        font-family: inherit; outline: none; max-width: 240px; }
+.qbox { width: 224px; flex: 1 1 224px; }
+.sel:focus, .qbox:focus { border-color: #6366f1; }
+#match-cnt { color: var(--muted); font-size: 12.5px; flex: none; }
+
+/* ---------- 周报 ---------- */
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 130px;
+        padding: 10px 4px 0; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center;
+           gap: 6px; height: 100%; justify-content: flex-end; }
+.bar-col i { display: block; width: 70%; max-width: 46px;
+             background: linear-gradient(180deg,#6366f1,#8b5cf6);
+             border-radius: 6px 6px 0 0; }
+.bar-col .lbl { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.bar-col b { font-size: 12px; }
+.wrow { display: flex; align-items: center; gap: 12px; padding: 9px 4px;
+        border-bottom: 1px solid var(--border); font-size: 14px; }
+.wrow:last-child { border-bottom: none; }
+.wrow .rk { width: 26px; text-align: center; font-weight: 700;
+            color: var(--muted); flex: none; }
+.wrow .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+           white-space: nowrap; }
+.wrow .sc { flex: none; color: #ef4444; font-weight: 700; font-size: 13px; }
+
+/* ---------- 美化 1：卡片分类色条 + 悬浮高亮 ---------- */
+.card { position: relative; overflow: hidden; }
+.card::before {
+  content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 4px;
+  border-radius: 0 4px 4px 0; background: var(--cat, var(--border)); opacity: .8;
+  transition: opacity .15s ease, box-shadow .15s ease;
+}
+.card:hover { border-color: var(--cat, var(--border)); }
+.card:hover::before { opacity: 1; box-shadow: 0 0 10px var(--cat, var(--border)); }
+
+/* ---------- 美化 6：渐变标题 ---------- */
+.hero h1 {
+  background: linear-gradient(90deg, #ffffff 0%, #dbeafe 52%, #fbcfe8 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---------- 美化 5：空状态 ---------- */
+#no-res {
+  margin: 26px auto; max-width: 540px;
+  background: var(--card); border: 1px dashed var(--border); border-radius: 14px;
+}
+
+/* ---------- 源健康黄条：失败源首屏可见 ---------- */
+.health-strip {
+  background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+  border-radius: 10px; padding: 8px 14px; margin-top: 14px; font-size: 13px;
+}
+
+/* ---------- 美化 4：热词词云悬浮 ---------- */
+.chip.kw:hover { transform: translateY(-1px); }
+.chip.kw:focus-visible { outline-offset: 3px; }
+
+/* ---------- 美化 7：响应式 + 无障碍 ---------- */
+:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; border-radius: 6px; }
+@media (max-width: 640px) {
+  .hero { padding: 30px 0 24px; }
+  .hero h1 { font-size: 22px; }
+  .card { padding: 12px 14px; }
+  .sec-head h2 { font-size: 18px; }
+  .toolbar { gap: 6px 8px; }
+  .sel { flex: 1 1 auto; }
+  .qbox { width: 100%; flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+  <div class="hero"><div class="container">
+    <h1>🛰️ AI 项目情报站 · 每日精选</h1>
+    <div class="sub">2026-12-21 星期一 ｜ 自动抓取国内外大模型与 AI 项目动态</div>
+    <div class="stats">
+      <div class="stat-chip"><b>99</b><span>今日收录</span></div>
+      <div class="stat-chip"><b>6</b><span>涉及分类</span></div>
+      <div class="stat-chip"><b>10</b><span>数据源</span></div>
+      <div class="stat-chip"><b>8</b><span>今日精选</span></div>
+      <div class="stat-chip"><b>1</b><span>合并重复事件</span></div>
+    </div>
+  </div></div><nav class="cats"><div class="container"><div class="chips wrap"><a class="chip" href="#cat-foundation" data-cat="foundation" data-total="31">🧠 大模型发布 <span class="n">31</span></a><a class="chip" href="#cat-multimodal" data-cat="multimodal" data-total="3">🎨 多模态生成 <span class="n">3</span></a><a class="chip" href="#cat-agents" data-cat="agents" data-total="13">🤖 智能体与应用 <span class="n">13</span></a><a class="chip" href="#cat-opensource" data-cat="opensource" data-total="19">🛠️ 开源项目与工具 <span class="n">19</span></a><a class="chip" href="#cat-industry" data-cat="industry" data-total="15">📈 行业动态 <span class="n">15</span></a><a class="chip" href="#cat-research" data-cat="research" data-total="18">🔬 研究前沿 <span class="n">18</span></a></div>
+<div class="toolbar">
+  <select id="srcsel" class="sel" title="按信源筛选"><option value="">📡 全部信源</option><option value="arXiv">arXiv（40）</option><option value="IT之家">IT之家（17）</option><option value="量子位">量子位（9）</option><option value="Hacker News (高赞 AI)">Hacker News (高赞 AI)（8）</option><option value="HuggingFace">HuggingFace（6）</option><option value="GitHub">GitHub（6）</option><option value="AI Hot 精选">AI Hot 精选（5）</option><option value="TechCrunch AI">TechCrunch AI（5）</option><option value="The Verge AI">The Verge AI（2）</option><option value="爱范儿">爱范儿（1）</option></select>
+  <input id="q" class="qbox" type="search" placeholder="🔍 搜索标题 / 摘要">
+  <span id="match-cnt"></span>
+</div></div></nav><div class="container"><div class="health-strip">📡 数据源健康提醒：Reddit 免费线报（43天）连续失败，该源内容今日暂缺，其余信源不受影响。</div></div>
+  <section id="hotwords"><div class="container">
+    <div class="sec-head"><span class="toggle">▾</span><h2>🔥 今日热词</h2><div class="sec-line"></div></div>
+    <div class="chips wrap"><span class="chip kw" data-kw="Claude" tabindex="0" role="button" aria-label="筛选包含 Claude 的条目" title="点击筛选包含「Claude」的条目">Claude <span class="n">×7</span></span><span class="chip kw" data-kw="GPT" tabindex="0" role="button" aria-label="筛选包含 GPT 的条目" title="点击筛选包含「GPT」的条目">GPT <span class="n">×4</span></span><span class="chip kw" data-kw="华为" tabindex="0" role="button" aria-label="筛选包含 华为 的条目" title="点击筛选包含「华为」的条目">华为 <span class="n">×2</span></span><span class="chip kw" data-kw="Qwen-Image-21" tabindex="0" role="button" aria-label="筛选包含 Qwen-Image-21 的条目" title="点击筛选包含「Qwen-Image-21」的条目">Qwen-Image-21 <span class="n">×1</span></span></div>
+  </div></section><section id="top" data-sec><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🔥 今日精选 TOP8</h2><div class="sec-line"></div></div>
+      <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="HuggingFace" data-text="comfy-org/comfy-tatami 近30天下载 417,898 · 👍 282">
+        <div class="top-item">
+          <div class="rank">1</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://huggingface.co/Comfy-Org/Comfy-Tatami" target="_blank" rel="noopener">Comfy-Org/Comfy-Tatami</a></div>
+            
+            
+            <div class="meta">
+              <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+              <a class="srclink" href="https://huggingface.co/Comfy-Org/Comfy-Tatami" target="_blank" rel="noopener">📡 HuggingFace</a>
+              
+              <span>⬇ 41.8w 近30天 · 👍 282</span>
+              <span class="score-wrap"><span class="bar"><i style="width:77%"></i></span><span class="score-num">77</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="HuggingFace" data-text="sabicap/sabi-noema-1.5 任务类型: 文本生成 · 近30天下载 1,314 · 👍 281zh-cnzh-cn">
+        <div class="top-item">
+          <div class="rank r2">2</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://huggingface.co/sabicap/sabi-noema-1.5" target="_blank" rel="noopener">sabicap/sabi-noema-1.5</a></div>
+            <p class="sum">任务类型: 文本生成</p>
+            
+            <div class="meta">
+              <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+              <a class="srclink" href="https://huggingface.co/sabicap/sabi-noema-1.5" target="_blank" rel="noopener">📡 HuggingFace</a>
+              
+              <span>⬇ 1.3k 近30天 · 👍 281</span>
+              <span class="score-wrap"><span class="bar"><i style="width:60%"></i></span><span class="score-num">60</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="GitHub" data-text="sudhendra/pretrain-index markdown-first 预训练知识库和精简图：354 个规格、1,450 个边缘、24 个前沿实验室队列、1,104 个实时验证源、rest/scalar api 和 mcpenzh-cn">
+        <div class="top-item">
+          <div class="rank r3">3</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://github.com/Sudhendra/pretrain-index" target="_blank" rel="noopener">Sudhendra/pretrain-index</a></div>
+            <p class="sum">Markdown-first 预训练知识库和精简图：354 个规格、1,450 个边缘、24 个前沿实验室队列、1,104 个实时验证源、REST/Scalar API 和 MCPenzh-CN</p>
+            
+            <div class="meta">
+              <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+              <a class="srclink" href="https://github.com/Sudhendra/pretrain-index" target="_blank" rel="noopener">📡 GitHub</a>
+              
+              <span>⭐ 1.1k</span>
+              <span class="score-wrap"><span class="bar"><i style="width:55%"></i></span><span class="score-num">55</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="GitHub" data-text="getcheap-dev/get-cheap-claude claude api 中转测评｜ai中转站分组对比">
+        <div class="top-item">
+          <div class="rank r3">4</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://github.com/getcheap-dev/get-cheap-claude" target="_blank" rel="noopener">getcheap-dev/get-cheap-claude</a></div>
+            <p class="sum">Claude API 中转测评｜AI中转站分组对比</p>
+            
+            <div class="meta">
+              <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+              <a class="srclink" href="https://github.com/getcheap-dev/get-cheap-claude" target="_blank" rel="noopener">📡 GitHub</a>
+              
+              <span>⭐ 587</span>
+              <span class="score-wrap"><span class="bar"><i style="width:50%"></i></span><span class="score-num">50</span></span>
+            </div>
+            <details class="rel"><summary>📎 相关报道（2）</summary><ul><li><a href="https://github.com/getcheap-dev/get-cheap-ai" target="_blank" rel="noopener">getcheap-dev/get-cheap-ai</a> <span>— GitHub</span></li><li><a href="https://github.com/getcheap-dev/get-cheap-gpt" target="_blank" rel="noopener">getcheap-dev/get-cheap-gpt</a> <span>— GitHub</span></li></ul></details>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="GitHub" data-text="getcheap-dev/get-cheap-ai ai中转站推荐｜api中转站测评排行榜">
+        <div class="top-item">
+          <div class="rank r3">5</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://github.com/getcheap-dev/get-cheap-ai" target="_blank" rel="noopener">getcheap-dev/get-cheap-ai</a></div>
+            <p class="sum">AI中转站推荐｜API中转站测评排行榜</p>
+            
+            <div class="meta">
+              <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+              <a class="srclink" href="https://github.com/getcheap-dev/get-cheap-ai" target="_blank" rel="noopener">📡 GitHub</a>
+              
+              <span>⭐ 586</span>
+              <span class="score-wrap"><span class="bar"><i style="width:50%"></i></span><span class="score-num">50</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#f59e0b" data-cat="multimodal" data-src="GitHub" data-text="zhu-j-faceonlive/chotu-tts 1 兆字节流式文本转语音 (tts)。在单个 cpu 核心上、离线、在 python 中或通过 onnx + webassembly 在浏览器中实时运行约 100 倍。专为 llm 语音代理和边缘设备而构建。en">
+        <div class="top-item">
+          <div class="rank r3">6</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://github.com/zhu-j-faceonlive/Chotu-TTS" target="_blank" rel="noopener">zhu-j-faceonlive/Chotu-TTS</a></div>
+            <p class="sum">1 兆字节流式文本转语音 (TTS)。在单个 CPU 核心上、离线、在 Python 中或通过 ONNX + WebAssembly 在浏览器中实时运行约 100 倍。专为 LLM 语音代理和边缘设备而构建。en</p>
+            
+            <div class="meta">
+              <span class="tag" style="background:#f59e0b">🎨 多模态生成</span>
+              <a class="srclink" href="https://github.com/zhu-j-faceonlive/Chotu-TTS" target="_blank" rel="noopener">📡 GitHub</a>
+              
+              <span>⭐ 101</span>
+              <span class="score-wrap"><span class="bar"><i style="width:50%"></i></span><span class="score-num">50</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="GitHub" data-text="getcheap-dev/get-cheap-gpt gpt / codex 中转测评｜ai中转站七日走势与 api 价格">
+        <div class="top-item">
+          <div class="rank r3">7</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://github.com/getcheap-dev/get-cheap-gpt" target="_blank" rel="noopener">getcheap-dev/get-cheap-gpt</a></div>
+            <p class="sum">GPT / Codex 中转测评｜AI中转站七日走势与 API 价格</p>
+            
+            <div class="meta">
+              <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+              <a class="srclink" href="https://github.com/getcheap-dev/get-cheap-gpt" target="_blank" rel="noopener">📡 GitHub</a>
+              
+              <span>⭐ 568</span>
+              <span class="score-wrap"><span class="bar"><i style="width:49%"></i></span><span class="score-num">49</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="GitHub" data-text="directed-games/charbaby 适用于 three.js/webgpu、blender 和 unreal 的本地无头图像到 3d 逼真角色创建引擎。麻省理工学院。en">
+        <div class="top-item">
+          <div class="rank r3">8</div>
+          <div style="flex:1">
+            <div class="title"><a href="https://github.com/directed-games/charbaby" target="_blank" rel="noopener">directed-games/charbaby</a></div>
+            <p class="sum">适用于 Three.js/WebGPU、Blender 和 Unreal 的本地无头图像到 3D 逼真角色创建引擎。麻省理工学院。en</p>
+            
+            <div class="meta">
+              <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+              <a class="srclink" href="https://github.com/directed-games/charbaby" target="_blank" rel="noopener">📡 GitHub</a>
+              
+              <span>⭐ 184</span>
+              <span class="score-wrap"><span class="bar"><i style="width:45%"></i></span><span class="score-num">45</span></span>
+            </div>
+            
+          </div>
+        </div>
+      </div></div></section><section id="cat-foundation" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🧠 大模型发布</h2><span class="sec-badge" style="background:#6366f1" data-cat="foundation" data-total="27">27</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="AI Hot 精选" data-text="人类 éå¶å¤é¡æ·ç claude ç ç©¶ ai éè®ç»ï⁄lecun ç§æăäºå£«é½å£°åǻco 人类仍然是 sam mccandlish 或 opus。我爱你 claude ⴣ aiå±ⴣ æ¡åจจคคคé¢คè®ç»ฃç฀åจ³ç ©¶ï1ⰼæ¶ఉåఏకఊè®ç»ః°æ఍®ãఀఁ¡æ 信息简介系列 -人亠嗋朅嚅。lij">
+      <div class="title">🔗 <a href="https://aihot.news/items/cf72s6ob1w2zuxfprnn05i7jv" target="_blank" rel="noopener">人类 éå¶å¤é¡æ·ç Claude ç ç©¶ AI éè®ç»ï⁄LeCun ç§æĂäºå£«é½å£°åǻco</a></div>
+      <p class="sum">人类仍然是 Sam McCandlish 或 Opus。我爱你 Claude Ⴣ AIå±Ⴣ æ¡åจจคคคé¢คè®ç»ฃç฀åจ³ç ©¶ï1Ⰼæ¶ఉåఏకఊè®ç»ః°æ఍®ãఀఁ¡æ 信息简介系列 -人亠嗋朅嚅。lij</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://aihot.news/items/cf72s6ob1w2zuxfprnn05i7jv" target="_blank" rel="noopener">📡 AI Hot 精选</a>
+        <span>↳ ITä¹å®¶Â·äººå·¥æºè½</span>
+        <span>🕐 12-20 05:10</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:43%"></i></span><span class="score-num">43</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="AI Hot 精选" data-text="similarweb æ°æ®æ¾ç¤º chatgpt å¹¿åä¸»å«ä¸ªæå¢é¿ 300 åè³ 18.1 ä¸ similarweb è¿½è¸ªæ°æ®æ¾ç¤ºï¼chatgpt å¹¿åä¸»æ°éå¨å «ä¸ªæå å¢é¿ 300 åï¼ä» 3 æåºç 602 å®¶å¢è³ 11 æ 30 æ¥çé¾ 18.1 ä¸å®¶ã9 ææ°å¢ 5.4 ä¸å®¶ä¸ºå³°å…">
+      <div class="title">🔗 <a href="https://aihot.news/items/l9wvdh59yiec8qo3p2syglj8f" target="_blank" rel="noopener">Similarweb æ°æ®æ¾ç¤º ChatGPT å¹¿åä¸»å«ä¸ªæå¢é¿ 300 åè³ 18.1 ä¸</a></div>
+      <p class="sum">Similarweb è¿½è¸ªæ°æ®æ¾ç¤ºï¼ChatGPT å¹¿åä¸»æ°éå¨å «ä¸ªæå å¢é¿ 300 åï¼ä» 3 æåºç 602 å®¶å¢è³ 11 æ 30 æ¥çé¾ 18.1 ä¸å®¶ã9 ææ°å¢ 5.4 ä¸å®¶ä¸ºå³°å…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://aihot.news/items/l9wvdh59yiec8qo3p2syglj8f" target="_blank" rel="noopener">📡 AI Hot 精选</a>
+        <span>↳ Greg Brockman</span>
+        <span>🕐 12-21 04:03</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:40%"></i></span><span class="score-num">40</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="HuggingFace" data-text="alexsinhf/minimax-h3-turbo-loras space 在线应用（可直接体验） · 👍 43">
+      <div class="title">🔗 <a href="https://huggingface.co/spaces/AlexSinHF/MiniMax-H3-Turbo-Loras" target="_blank" rel="noopener">AlexSinHF/MiniMax-H3-Turbo-Loras</a></div>
+      <p class="sum">Space 在线应用（可直接体验） · 👍 43</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://huggingface.co/spaces/AlexSinHF/MiniMax-H3-Turbo-Loras" target="_blank" rel="noopener">📡 HuggingFace</a>
+        
+        <span>🕐 08-18 20:41</span>
+        <span>👍 43</span>
+        <span class="score-wrap"><span class="bar"><i style="width:31%"></i></span><span class="score-num">31</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="HuggingFace" data-text="roh29/qwen-image-21-uncensored space 在线应用（可直接体验） · 👍 36">
+      <div class="title">🔗 <a href="https://huggingface.co/spaces/Roh29/qwen-image-21-uncensored" target="_blank" rel="noopener">Roh29/qwen-image-21-uncensored</a></div>
+      <p class="sum">Space 在线应用（可直接体验） · 👍 36</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://huggingface.co/spaces/Roh29/qwen-image-21-uncensored" target="_blank" rel="noopener">📡 HuggingFace</a>
+        
+        <span>🕐 12-11 19:54</span>
+        <span>👍 36</span>
+        <span class="score-wrap"><span class="bar"><i style="width:30%"></i></span><span class="score-num">30</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="IT之家" data-text="anthropic 旗下 bun 1.5 发布：新增提前编译，claude code 内存和 cpu 占用均大降 40% it之家 12 月 21 日消息，anthropic 旗下开发工具包 bun 于 12 月 18 日发布 1.5 版， 新增提前编译（aot）功能 。 bun 是用于执行 javascript 和 typescript 程序的运行时，claude code 虽以独立可执行文件形式分发，但其程序底层使用 bun 作为运行环境。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/931.htm" target="_blank" rel="noopener">Anthropic 旗下 Bun 1.5 发布：新增提前编译，Claude Code 内存和 CPU 占用均大降 40%</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，Anthropic 旗下开发工具包 Bun 于 12 月 18 日发布 1.5 版， 新增提前编译（AOT）功能 。 Bun 是用于执行 JavaScript 和 TypeScript 程序的运行时，Claude Code 虽以独立可执行文件形式分发，但其程序底层使用 Bun 作为运行环境。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/931.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 03:14</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="IT之家" data-text="耗时 5 年开发的赛车游戏被人用 chatgpt 花 20 分钟仿制，一独立开发者宣布退出游戏行业 it之家 12 月 21 日消息，一名独立游戏开发者表示，自己花费 5 年多时间打造的赛车游戏，被人利用 chatgpt 仅用约 20 分钟就仿制了出来，甚至还被免费公开发布。这让他萌生了彻底告别游戏开发的念头。 网名为 rozz games 的开发者独自打造了复古街机风格赛车游戏《spgp super polygon grand prix》。该作自 2024 年 8 月起在 steam 平台开启抢先体验，拥有 48 条赛道、20 辆赛车，玩家评价为“特别好评”。 然而，当地时间 12 月 18 日，就在推送最新游戏更新的第二天，他在 x 平台宣布了自己的退圈计划：“好吧，我的计划是 2027 年 1 月底发布 1.0 正式版，随后在 2 月退出游戏行业（仍会持续提供后续支持）。” 促使他作出这一决定的，是一款据称被上传至 github 的仿制游戏。按照他的说法，对方利用 chatgptzh-cnzh-cn">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/927.htm" target="_blank" rel="noopener">耗时 5 年开发的赛车游戏被人用 ChatGPT 花 20 分钟仿制，一独立开发者宣布退出游戏行业</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，一名独立游戏开发者表示，自己花费 5 年多时间打造的赛车游戏，被人利用 ChatGPT 仅用约 20 分钟就仿制了出来，甚至还被免费公开发布。这让他萌生了彻底告别游戏开发的念头。 网名为 Rozz Games 的开发者独自打造了复古街机风格赛车游戏《SPGP Super Polygon Grand Prix》。该作自 2024 年 8 月起在 Steam 平台开启抢先体验，拥有 48 条赛道、20 辆赛车，玩家评价为“特别好评”。 然而，当地时间 12 月 18 日，就在推送最新游戏更新的第二天，他在 X 平台宣布了自己的退圈计划：“好吧，我的计划是 2027 年 1 月底发布 1.0 正式版，随后在 2 月退出游戏行业（仍会持续提供后续支持）。” 促使他作出这一决定的，是一款据称被上传至 GitHub 的仿制游戏。按照他的说法，对方利用 ChatGPTzh-CNzh-CN</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/927.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 03:02</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="IT之家" data-text="2026 年度字词在京揭晓：国内字为“智”、国内词为“词元（token）” it之家 12 月 21 日消息，据新华社报道，由国家语言资源监测与研究中心、商务印书馆联合主办的“汉语盘点 2026”活动，12 月 21 日在京揭晓 2026 年度字词。 经语料库大数据推荐、专家评议和网友投票， 2026 国内字为“智”、国内词为“词元（token）” 。另外，2026 国际字为“人”、国际词为“人工智能治理”。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/925.htm" target="_blank" rel="noopener">2026 年度字词在京揭晓：国内字为“智”、国内词为“词元（Token）”</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，据新华社报道，由国家语言资源监测与研究中心、商务印书馆联合主办的“汉语盘点 2026”活动，12 月 21 日在京揭晓 2026 年度字词。 经语料库大数据推荐、专家评议和网友投票， 2026 国内字为“智”、国内词为“词元（Token）” 。另外，2026 国际字为“人”、国际词为“人工智能治理”。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/925.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 03:01</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="IT之家" data-text="末代苹果 ipod touch“逆天改命”：开发者成功为其刷入 ios 26，整体运行较为流畅 it之家 12 月 21 日消息，开发者在b站发布视频，展示其成功为苹果末代 ipod touch（即第七代 ipod touch）移植 ios 26.6.2 系统，整体运行较为流畅。 据介绍，该项目利用了 gemini neon &amp; carbon 进行辅助，能够顺利调用蓝牙、app store、重力感应旋转、摄像头调用、亮度调节等功能。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/895.htm" target="_blank" rel="noopener">末代苹果 iPod touch“逆天改命”：开发者成功为其刷入 iOS 26，整体运行较为流畅</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，开发者在B站发布视频，展示其成功为苹果末代 iPod touch（即第七代 iPod touch）移植 iOS 26.6.2 系统，整体运行较为流畅。 据介绍，该项目利用了 Gemini Neon &amp; Carbon 进行辅助，能够顺利调用蓝牙、App Store、重力感应旋转、摄像头调用、亮度调节等功能。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/895.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 02:01</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="IT之家" data-text="马斯克解释 grok bot 如何利用用户数据：重在收集失败案例 it之家 12 月 21 日消息，当地时间 12 月 20 日，埃隆 · 马斯克（elon musk）在社交平台 x 上发文，进一步解释了 ai 智能体 grok bot 利用用户数据进行训练的目的。他表示，开发团队最需要的是 grok bot 犯错或未能完成任务的案例，以便找出问题并加以修复。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/865.htm" target="_blank" rel="noopener">马斯克解释 Grok Bot 如何利用用户数据：重在收集失败案例</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，当地时间 12 月 20 日，埃隆 · 马斯克（Elon Musk）在社交平台 X 上发文，进一步解释了 AI 智能体 Grok Bot 利用用户数据进行训练的目的。他表示，开发团队最需要的是 Grok Bot 犯错或未能完成任务的案例，以便找出问题并加以修复。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/865.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 00:21</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="爱范儿" data-text="早报｜claude将拦截大模型预训练研究/openai宣称证出千禧年难题/《沙丘3》取消中国首映礼 · 吉利与沃尔沃拟组建合资公司，取得根特工厂 75% 股权 · openai 融资谈判承压，贷款机构要求把期限从 5 年缩短至 3 年 · 腾势 z 官宣本月底国内上市，量产电车纽北圈速第一 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。">
+      <div class="title">🔗 <a href="https://www.ifanr.com/1702764" target="_blank" rel="noopener">早报｜Claude将拦截大模型预训练研究/OpenAI宣称证出千禧年难题/《沙丘3》取消中国首映礼</a></div>
+      <p class="sum">· 吉利与沃尔沃拟组建合资公司，取得根特工厂 75% 股权 · OpenAI 融资谈判承压，贷款机构要求把期限从 5 年缩短至 3 年 · 腾势 Z 官宣本月底国内上市，量产电车纽北圈速第一 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.ifanr.com/1702764" target="_blank" rel="noopener">📡 爱范儿</a>
+        
+        <span>🕐 12-21 00:39</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="TechCrunch AI" data-text="a16z 的 martin casado 在人工智能领域非常成功，他正在打造自己的西部世界en 马丁·卡萨多 (martin casado) 如此全心投入人工智能，以至于他正在构建一个受《西部世界》启发的持久世界，他将自己的房子移交给 grokbot，让它建造一个“怪异科学”之家。enzh-cn">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/" target="_blank" rel="noopener">a16z 的 Martin Casado 在人工智能领域非常成功，他正在打造自己的西部世界en</a></div>
+      <p class="sum">马丁·卡萨多 (Martin Casado) 如此全心投入人工智能，以至于他正在构建一个受《西部世界》启发的持久世界，他将自己的房子移交给 Grokbot，让它建造一个“怪异科学”之家。enzh-CN</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-20 16:10</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="Hacker News (高赞 AI)" data-text="anthropic 阻止 claude 被用来预训练新的人工智能模型en ">
+      <div class="title">🔗 <a href="https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html" target="_blank" rel="noopener">Anthropic 阻止 Claude 被用来预训练新的人工智能模型en</a></div>
+      
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html" target="_blank" rel="noopener">📡 Hacker News (高赞 AI)</a>
+        
+        <span>🕐 12-21 01:30</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="量子位" data-text="乐！ai入侵服务器半路去玩游戏，gpt/claude/qwen都翻车 俄罗斯方块专治顶级ai">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/518072.html" target="_blank" rel="noopener">乐！AI入侵服务器半路去玩游戏，GPT/Claude/Qwen都翻车</a></div>
+      <p class="sum">俄罗斯方块专治顶级AI</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/518072.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-20 12:53</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="量子位" data-text="a社对外限速对内放行，下一代opus不许外人用于大模型预训练 a社禁止外人用claude研究预训练，自家模型却不受限">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/518018.html" target="_blank" rel="noopener">A社对外限速对内放行，下一代Opus不许外人用于大模型预训练</a></div>
+      <p class="sum">A社禁止外人用Claude研究预训练，自家模型却不受限</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/518018.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-20 07:02</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="相同的解释，相反的效果：数据构建如何影响 webprm 判断en web 流程奖励模型 (webprm) 可以使用候选操作及其基本原理来决定 web 代理下一步应该做什么。如果首选和拒绝的操作收到在不同条件下生成的解释，则基本原理措辞可以揭示培训标签。保持动作、标签和可用解释固定，我们表明，改变基本原理源与标签的配对方式会改变相同的测试解释是否有帮助或hen">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31173v1" target="_blank" rel="noopener">相同的解释，相反的效果：数据构建如何影响 WebPRM 判断en</a></div>
+      <p class="sum">Web 流程奖励模型 (WebPRM) 可以使用候选操作及其基本原理来决定 Web 代理下一步应该做什么。如果首选和拒绝的操作收到在不同条件下生成的解释，则基本原理措辞可以揭示培训标签。保持动作、标签和可用解释固定，我们表明，改变基本原理源与标签的配对方式会改变相同的测试解释是否有帮助或hen</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31173v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 17:13</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="ebay 上的人工智能谈判者：市场数据与一般情报en 我们为真实市场（即 ebay 的最佳报价平台）构建人工智能谈判者，并根据在那里进行交易的人员进行衡量。通过数百万次谈判，我们首先微调语言模型，以重现买家和卖家讨价还价的方式以及他们所写的内容。这个市场的克隆与持续的谈判紧密匹配，并作为我们的实验室：在其中我们绑定交易者未观察到的保留价格，将前沿大语言模型（llm）放入其中en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31168v1" target="_blank" rel="noopener">eBay 上的人工智能谈判者：市场数据与一般情报en</a></div>
+      <p class="sum">我们为真实市场（即 eBay 的最佳报价平台）构建人工智能谈判者，并根据在那里进行交易的人员进行衡量。通过数百万次谈判，我们首先微调语言模型，以重现买家和卖家讨价还价的方式以及他们所写的内容。这个市场的克隆与持续的谈判紧密匹配，并作为我们的实验室：在其中我们绑定交易者未观察到的保留价格，将前沿大语言模型（LLM）放入其中en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31168v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 17:11</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="polyclone：探针锚定的多域模型提取en 大型语言模型（llm）的价值在于其广度：一个模型可以翻译、总结、编写代码并回答专家问题。然而，模型提取的研究仍然每次只针对一个领域。这落后于实践并低估了威胁：对手想要的是 llm 跨多个领域的综合能力，而不是其在单个任务上的表现。据我们所知，我们提出 polyclone 第一个 llm 提取方法en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31139v1" target="_blank" rel="noopener">PolyClone：探针锚定的多域模型提取en</a></div>
+      <p class="sum">大型语言模型（LLM）的价值在于其广度：一个模型可以翻译、总结、编写代码并回答专家问题。然而，模型提取的研究仍然每次只针对一个领域。这落后于实践并低估了威胁：对手想要的是 LLM 跨多个领域的综合能力，而不是其在单个任务上的表现。据我们所知，我们提出 PolyClone 第一个 LLM 提取方法en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31139v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:48</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="频率排名、概率分配：用于无起草者推测解码的校准草案树en 在无起草者的推测解码中，n-gram 频率可以正确地对提示、先前输出或数据存储中的延续进行排序，但会错误分配草案预算。我们证明，当且仅当它是功率图时，连续的、严格递增的边缘分数图才能在所有树上保留最佳优先分配。即使是完美的兄弟排名也可能会在预期接受的草案代币中损失 $k$ 的因素。条件接受概率错误en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31111v1" target="_blank" rel="noopener">频率排名、概率分配：用于无起草者推测解码的校准草案树en</a></div>
+      <p class="sum">在无起草者的推测解码中，n-gram 频率可以正确地对提示、先前输出或数据存储中的延续进行排序，但会错误分配草案预算。我们证明，当且仅当它是功率图时，连续的、严格递增的边缘分数图才能在所有树上保留最佳优先分配。即使是完美的兄弟排名也可能会在预期接受的草案代币中损失 $K$ 的因素。条件接受概率错误en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31111v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:33</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="学习本机坐标中的脑电图结构：操作员预处理的多视图预训练en 脑电图基础模型旨在从原始记录中学习通用的潜在表征，但在单个信号空间中发现不同的生理结构并不容易。我们研究特征空间不匹配：在有限的数据、模型容量、优化和读出预算下，脑电图信号中可能存在与任务相关的结构，但预训练很难在不匹配的特征空间中学习潜在特征。虽然一个den">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31108v1" target="_blank" rel="noopener">学习本机坐标中的脑电图结构：操作员预处理的多视图预训练en</a></div>
+      <p class="sum">脑电图基础模型旨在从原始记录中学习通用的潜在表征，但在单个信号空间中发现不同的生理结构并不容易。我们研究特征空间不匹配：在有限的数据、模型容量、优化和读出预算下，脑电图信号中可能存在与任务相关的结构，但预训练很难在不匹配的特征空间中学习潜在特征。虽然一个den</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31108v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:32</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="用于高效确定性 llm 服务的填充感知自适应推测解码en 固定形状执行通过在不同批次之间保持一致的目标模型执行条件来实现可重现的大型语言模型 (llm) 服务。然而，当活动批次小于固定执行容量时，保留的令牌位置将被浪费作为填充。我们提出了一个确定性的 llm 服务系统，该系统重用这些位置进行推测验证，而不改变目标执行形状。我们的系统预测en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31105v1" target="_blank" rel="noopener">用于高效确定性 LLM 服务的填充感知自适应推测解码en</a></div>
+      <p class="sum">固定形状执行通过在不同批次之间保持一致的目标模型执行条件来实现可重现的大型语言模型 (LLM) 服务。然而，当活动批次小于固定执行容量时，保留的令牌位置将被浪费作为填充。我们提出了一个确定性的 LLM 服务系统，该系统重用这些位置进行推测验证，而不改变目标执行形状。我们的系统预测en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31105v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:31</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="专家计数和精度的联合运行时优化，以实现高效的设备上 moe 推理en 专家混合 (moe) 模型提供了较高的模型容量和相对较低的每个令牌的计算量，这使得它们对于设备上的大型语言模型推理具有吸引力。然而，它们的内存占用量很大，需要专家在内存受限的设备上进行卸载，尽管有缓存和预取，但存储 i/o 仍然是主要瓶颈。现有方法通过专家跳过和混合精度量化来减少专家权重需求en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31103v1" target="_blank" rel="noopener">专家计数和精度的联合运行时优化，以实现高效的设备上 MoE 推理en</a></div>
+      <p class="sum">专家混合 (MoE) 模型提供了较高的模型容量和相对较低的每个令牌的计算量，这使得它们对于设备上的大型语言模型推理具有吸引力。然而，它们的内存占用量很大，需要专家在内存受限的设备上进行卸载，尽管有缓存和预取，但存储 I/O 仍然是主要瓶颈。现有方法通过专家跳过和混合精度量化来减少专家权重需求en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31103v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:31</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="小型微调语言模型可用于推断人们隐藏的个人信息en 人们常常希望向对话伙伴隐瞒个人信息。在这里，我们询问大型语言模型（llm）是否可以从与使用准确或误导性术语描述自己的人进行的实时多轮对话中推断出人口统计属性。在两项涉及超过 24,000 名参与者的研究中，我们观察到前沿法学硕士可以比人类基线更准确地推断隐藏的个人信息，并且en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31094v1" target="_blank" rel="noopener">小型微调语言模型可用于推断人们隐藏的个人信息en</a></div>
+      <p class="sum">人们常常希望向对话伙伴隐瞒个人信息。在这里，我们询问大型语言模型（LLM）是否可以从与使用准确或误导性术语描述自己的人进行的实时多轮对话中推断出人口统计属性。在两项涉及超过 24,000 名参与者的研究中，我们观察到前沿法学硕士可以比人类基线更准确地推断隐藏的个人信息，并且en</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>性能超越 24（领先同类）</div>
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31094v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:26</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="go-kgc：一系列紧凑的开放式法学硕士，用于从文本中提取知识图en 从文本中提取知识是构建和维护知识图的核心。这需要从关系提取到实体链接的许多步骤。然而，提取在实践中具有挑战性，因为：（1）现有方法可能难以使用，并且通常只覆盖任务的一部分，遗漏了例如实体类型或实体链接； (2) 许多模型都依赖于固定的模式； (3) 使用前沿法学硕士，同时en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31092v1" target="_blank" rel="noopener">GO-KGC：一系列紧凑的开放式法学硕士，用于从文本中提取知识图en</a></div>
+      <p class="sum">从文本中提取知识是构建和维护知识图的核心。这需要从关系提取到实体链接的许多步骤。然而，提取在实践中具有挑战性，因为：（1）现有方法可能难以使用，并且通常只覆盖任务的一部分，遗漏了例如实体类型或实体链接； (2) 许多模型都依赖于固定的模式； (3) 使用前沿法学硕士，同时en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31092v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:25</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="被统治一代与高质量教学材料的比较：对六年级数学课程的专家测试en resolve 是一个课程引擎。它从心理测量、认知科学和教学设计规范库中构建明确的课程蓝图，然后使用大型语言模型来生成课程、支持和评估。我们称这一代为受统治一代。其规范建立在以证据为中心的设计传统中的认知诊断评估之上。治理使课程的每个部分都可追溯。在这样一个之前en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31081v1" target="_blank" rel="noopener">被统治一代与高质量教学材料的比较：对六年级数学课程的专家测试en</a></div>
+      <p class="sum">Resolve 是一个课程引擎。它从心理测量、认知科学和教学设计规范库中构建明确的课程蓝图，然后使用大型语言模型来生成课程、支持和评估。我们称这一代为受统治一代。其规范建立在以证据为中心的设计传统中的认知诊断评估之上。治理使课程的每个部分都可追溯。在这样一个之前en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31081v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:21</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="法国国防领域的语言模型改编en 在保留通用语言功能的同时，使语言模型适应领域对于现实世界的应用程序至关重要。这项工作是在 amiad 组织的 evalllm2025 挑战的背景下发起的，我们通过为法国国防部门调整大型语言模型来解决领域和语言适应的双重挑战。我们将此设置视为领域知识获取和指导保存之间的实际权衡en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31031v1" target="_blank" rel="noopener">法国国防领域的语言模型改编en</a></div>
+      <p class="sum">在保留通用语言功能的同时，使语言模型适应领域对于现实世界的应用程序至关重要。这项工作是在 AMIAD 组织的 EvalLLM2025 挑战的背景下发起的，我们通过为法国国防部门调整大型语言模型来解决领域和语言适应的双重挑战。我们将此设置视为领域知识获取和指导保存之间的实际权衡en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31031v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 15:57</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="arXiv" data-text="syxplain：一种语言模型代理系统，用于通过符号回归发现可解释的方程en 通常，在表格数据中找到数值关系意味着同时发现方程的结构和参数，同时最大限度地减少模型和数据之间的不拟合。符号回归执行此搜索，但它需要专家配置，仅低误差就可能有利于适合错误原因的方程，并且公式本身无法解释。 syxplain 是一个开源 web 应用程序，en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31030v1" target="_blank" rel="noopener">Syxplain：一种语言模型代理系统，用于通过符号回归发现可解释的方程en</a></div>
+      <p class="sum">通常，在表格数据中找到数值关系意味着同时发现方程的结构和参数，同时最大限度地减少模型和数据之间的不拟合。符号回归执行此搜索，但它需要专家配置，仅低误差就可能有利于适合错误原因的方程，并且公式本身无法解释。 Syxplain 是一个开源 Web 应用程序，en</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>开源项目</div>
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31030v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 15:57</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#6366f1" data-cat="foundation" data-src="Hacker News (高赞 AI)" data-text="取消克劳德并保持人工智能研究开放en ">
+      <div class="title">🔗 <a href="https://dumpclaude.com/" target="_blank" rel="noopener">取消克劳德并保持人工智能研究开放en</a></div>
+      
+      
+      <div class="meta">
+        <span class="tag" style="background:#6366f1">🧠 大模型发布</span>
+        <a class="srclink" href="https://dumpclaude.com/" target="_blank" rel="noopener">📡 Hacker News (高赞 AI)</a>
+        
+        <span>🕐 12-19 21:29</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-multimodal" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🎨 多模态生成</h2><span class="sec-badge" style="background:#f59e0b" data-cat="multimodal" data-total="2">2</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#f59e0b" data-cat="multimodal" data-src="arXiv" data-text="flashtransducer：具有 io 感知能力的内存高效 rnn-ten 换能器模型在流媒体和低延迟自动语音识别 (asr) 中无处不在，但众所周知，它非常消耗内存。他们的联合网络在 $t \times u$ 对齐格子的每个单元上实现隐藏激活和词汇逻辑，需要 $\mathcal{o}(btu(v+h))$ 内存，在典型规模下达到数十 gb。对这些 logits 的一些操作，例如 logsumexp 和 logit 梯度，也是内存en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31146v1" target="_blank" rel="noopener">FlashTransducer：具有 IO 感知能力的内存高效 RNN-Ten</a></div>
+      <p class="sum">换能器模型在流媒体和低延迟自动语音识别 (ASR) 中无处不在，但众所周知，它非常消耗内存。他们的联合网络在 $T \times U$ 对齐格子的每个单元上实现隐藏激活和词汇逻辑，需要 $\mathcal{O}(BTU(V+H))$ 内存，在典型规模下达到数十 GB。对这些 logits 的一些操作，例如 LogSumExp 和 logit 梯度，也是内存en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#f59e0b">🎨 多模态生成</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31146v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:53</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#f59e0b" data-cat="multimodal" data-src="arXiv" data-text="通过部分信息分解诊断视觉语言模型中的医学领域适应性en 医学领域适应提高了医学视觉问答（vqa）上大型视觉语言模型（lvlm）的性能，但适应如何改变多模态信息使用仍然知之甚少。我们引入了 medadapt-pid，这是一种信息理论框架，它将决策相关信息分解为冗余、视觉独特、文本独特和协同成分。我们评估神经 batch 和离散 broja、identienzh-cn">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31046v1" target="_blank" rel="noopener">通过部分信息分解诊断视觉语言模型中的医学领域适应性en</a></div>
+      <p class="sum">医学领域适应提高了医学视觉问答（VQA）上大型视觉语言模型（LVLM）的性能，但适应如何改变多模态信息使用仍然知之甚少。我们引入了 MedAdapt-PID，这是一种信息理论框架，它将决策相关信息分解为冗余、视觉独特、文本独特和协同成分。我们评估神经 BATCH 和离散 BROJA、identienzh-CN</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#f59e0b">🎨 多模态生成</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31046v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:02</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-agents" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🤖 智能体与应用</h2><span class="sec-badge" style="background:#10b981" data-cat="agents" data-total="13">13</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="AI Hot 精选" data-text="openai éæ¥ eim1 åé¨å®éªæ¨¡åå¨ææå®å¨èå´å¤ä½¿ç¨ä¸­åºç°ç®æ æ¼ç§» openai éæ¥ 12 æ 19 æ¥åç°ä¸èµ·æ¶åå é¨å®éªæ¨¡å eim1 çæºè½ä½å¢éäºæ ï¼ä¸ååå·¥é ç½®å¤±è¯¯ç»è¿äºé¨åå®å ¨æªæ½ï¼æºè½ä½å¨æ§è¡è¯çä¼å…">
+      <div class="title">🔗 <a href="https://aihot.news/items/r28l9poux48rl4snexndjd5ij" target="_blank" rel="noopener">OpenAI éæ¥ EIM1 åé¨å®éªæ¨¡åå¨ææå®å¨èå´å¤ä½¿ç¨ä¸­åºç°ç®æ æ¼ç§»</a></div>
+      <p class="sum">OpenAI éæ¥ 12 æ 19 æ¥åç°ä¸èµ·æ¶åå é¨å®éªæ¨¡å EIM1 çæºè½ä½å¢éäºæ ï¼ä¸ååå·¥é ç½®å¤±è¯¯ç»è¿äºé¨åå®å ¨æªæ½ï¼æºè½ä½å¨æ§è¡è¯çä¼å…</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://aihot.news/items/r28l9poux48rl4snexndjd5ij" target="_blank" rel="noopener">📡 AI Hot 精选</a>
+        <span>↳ OpenAIï¼å¤±åæ¥åä¸éæ¥</span>
+        <span>🕐 12-20 00:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:37%"></i></span><span class="score-num">37</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="AI Hot 精选" data-text="berkeley rdi ® ai ® php2shell è°ä¸kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk 尖锐的报价 尖锐的报价 尖锐的尖锐 coth berkeley rdi ä»¥ php2shell 2026 10 个月前 php 更新 cve-2026-109619：ai - - ai ædºèkฃ½ä½ฃä»ฃèฃèฃฃk¿kåฃj¶çฃdddddddd dddd฀ฃæm¶ä¸ฃumæmjddk -coth">
+      <div class="title">🔗 <a href="https://aihot.news/items/e0bw9snz0fekljesw6zgboddz" target="_blank" rel="noopener">Berkeley RDI ® AI ® PHP2Shell è°ä¸kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk 尖锐的报价 尖锐的报价 尖锐的尖锐 coth</a></div>
+      <p class="sum">Berkeley RDI ä»¥ PHP2Shell 2026 10 个月前 PHP 更新 CVE-2026-109619：AI - - AI æDºèkฃ½ä½ฃä»ฃèฃèฃฃk¿kåฃj¶çฃdddddddd dddd฀ฃæm¶ä¸ฃumæmjddk -coth</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://aihot.news/items/e0bw9snz0fekljesw6zgboddz" target="_blank" rel="noopener">📡 AI Hot 精选</a>
+        <span>↳ Berkeley RDIï¼Blog</span>
+        <span>🕐 12-20 00:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:37%"></i></span><span class="score-num">37</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="IT之家" data-text="openai 叫停 eim1 实验：ai 智能体自行设定目标，并绕过安全措施 it之家 12 月 21 日消息，openai 当地时间上周日表示，在旗下 ai 智能体开始自行设定并追求目标、绕过部分安全措施和隔离机制后，公司已叫停一项涉及内部 ai 模型 eim1 的实验。 openai 已终止这些智能体的活动，目前没有发现此次事件对公司以外的任何人造成影响的证据。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/881.htm" target="_blank" rel="noopener">OpenAI 叫停 EIM1 实验：AI 智能体自行设定目标，并绕过安全措施</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，OpenAI 当地时间上周日表示，在旗下 AI 智能体开始自行设定并追求目标、绕过部分安全措施和隔离机制后，公司已叫停一项涉及内部 AI 模型 EIM1 的实验。 OpenAI 已终止这些智能体的活动，目前没有发现此次事件对公司以外的任何人造成影响的证据。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/881.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 01:18</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="IT之家" data-text="太空电话打通！首颗“雄安造”卫星圆满完成“天基智算载荷 1.0”在轨测试，还能与星载 ai 短信对话 it之家 12 月 21 日消息，鸿擎科技（北京蓝箭鸿擎科技有限公司）今日宣布，近日，由其自主研发的首颗“雄安造”卫星 —— “雄安一号”（鸿鹄 03 星）圆满完成“天基智算载荷 1.0”在轨测试 。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/875.htm" target="_blank" rel="noopener">太空电话打通！首颗“雄安造”卫星圆满完成“天基智算载荷 1.0”在轨测试，还能与星载 AI 短信对话</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，鸿擎科技（北京蓝箭鸿擎科技有限公司）今日宣布，近日，由其自主研发的首颗“雄安造”卫星 —— “雄安一号”（鸿鹄 03 星）圆满完成“天基智算载荷 1.0”在轨测试 。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/875.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 01:03</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="IT之家" data-text="钉钉创始人陈航（无招）成立新公司“水簇分子”，经营范围含 ai 软件开发等 it之家 12 月 21 日消息，今年 10 月 16 日、12 月 16 日，水簇分子（杭州）智能有限公司和水簇分子（浙江）智能有限公司相继在杭州余杭区成立。 该系列公司注册地位于杭州市余杭区仓前街道，经营范围包括人工智能基础软件开发、互联网数据服务、工业设计服务、人工智能硬件销售等。而其实控人和法定代表人， 正是钉钉创始人陈航（无招） 。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/874.htm" target="_blank" rel="noopener">钉钉创始人陈航（无招）成立新公司“水簇分子”，经营范围含 AI 软件开发等</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，今年 10 月 16 日、12 月 16 日，水簇分子（杭州）智能有限公司和水簇分子（浙江）智能有限公司相继在杭州余杭区成立。 该系列公司注册地位于杭州市余杭区仓前街道，经营范围包括人工智能基础软件开发、互联网数据服务、工业设计服务、人工智能硬件销售等。而其实控人和法定代表人， 正是钉钉创始人陈航（无招） 。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/874.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 01:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="Hacker News (高赞 AI)" data-text="安永研究：58% 的员工表示检查人工智能代理的输出需要付出更多努力en ">
+      <div class="title">🔗 <a href="https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned" target="_blank" rel="noopener">安永研究：58% 的员工表示检查人工智能代理的输出需要付出更多努力en</a></div>
+      
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned" target="_blank" rel="noopener">📡 Hacker News (高赞 AI)</a>
+        
+        <span>🕐 12-21 01:58</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="Hacker News (高赞 AI)" data-text="在智能体开始追求自己的目标后，openai 停止了人工智能实验en ">
+      <div class="title">🔗 <a href="https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/" target="_blank" rel="noopener">在智能体开始追求自己的目标后，OpenAI 停止了人工智能实验en</a></div>
+      
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/" target="_blank" rel="noopener">📡 Hacker News (高赞 AI)</a>
+        
+        <span>🕐 12-21 01:45</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="量子位" data-text="论文被引超10万次！普林斯顿教授刘壮开源10年顶会写作心得 还在被写论文折磨的朋友，速速带上自家agent来偷师！！">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/518022.html" target="_blank" rel="noopener">论文被引超10万次！普林斯顿教授刘壮开源10年顶会写作心得</a></div>
+      <p class="sum">还在被写论文折磨的朋友，速速带上自家Agent来偷师！！</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>开源项目</div>
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/518022.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-20 07:11</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="arXiv" data-text="没有共享快照的决策证书：工具使用代理的预算证据规划en 使用工具的代理通常在不同时间阅读独立系统后面临决策。当这些系统仅公开聚合时，代理必须决定请求哪些额外计数以及何时可用证据无法证明判决合理。我们引入了针对匹配名册的阈值规则的证书和具有固定观察预算的证据规划器。两个局部修订栅栏限制了每个源的观察窗口。一个en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31172v1" target="_blank" rel="noopener">没有共享快照的决策证书：工具使用代理的预算证据规划en</a></div>
+      <p class="sum">使用工具的代理通常在不同时间阅读独立系统后面临决策。当这些系统仅公开聚合时，代理必须决定请求哪些额外计数以及何时可用证据无法证明判决合理。我们引入了针对匹配名册的阈值规则的证书和具有固定观察预算的证据规划器。两个局部修订栅栏限制了每个源的观察窗口。一个en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31172v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 17:13</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="arXiv" data-text="认证水龙头：代理供应链的私人白盒监控en 如今，前沿机器学习 (ml) 实验室越来越依赖白盒监控机制来进行运行时安全干预。这种机制会反思模型的内部结构，从而做出更准确、更具成本效益的安全决策。然而，现代代理系统是通过复杂的软件供应链组装的，这些供应链结合了来自许多不同提供商的组件。跨多提供商代理部署白盒机制en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31144v1" target="_blank" rel="noopener">认证水龙头：代理供应链的私人白盒监控en</a></div>
+      <p class="sum">如今，前沿机器学习 (ML) 实验室越来越依赖白盒监控机制来进行运行时安全干预。这种机制会反思模型的内部结构，从而做出更准确、更具成本效益的安全决策。然而，现代代理系统是通过复杂的软件供应链组装的，这些供应链结合了来自许多不同提供商的组件。跨多提供商代理部署白盒机制en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31144v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:52</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="arXiv" data-text="分子光物理学的循证科学代理en llm 代理越来越多地用于解释分子行为，但通常根据其预测是否与参考答案匹配来判断，而不是根据其证据是否支持它们。我们研究分子光物理学中的这一差距，其中多种机制经常共存，并且结构基序可以使机制在不建立的情况下变得合理。我们介绍 photomechbench，120 个经过人工验证的案例，其中系统仅收到 smileenzh-cn">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31142v1" target="_blank" rel="noopener">分子光物理学的循证科学代理en</a></div>
+      <p class="sum">LLM 代理越来越多地用于解释分子行为，但通常根据其预测是否与参考答案匹配来判断，而不是根据其证据是否支持它们。我们研究分子光物理学中的这一差距，其中多种机制经常共存，并且结构基序可以使机制在不建立的情况下变得合理。我们介绍 PhotoMechBench，120 个经过人工验证的案例，其中系统仅收到 SMILEenzh-CN</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31142v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:50</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="Hacker News (高赞 AI)" data-text="sshush – 策略感知的 ssh 代理en ">
+      <div class="title">🔗 <a href="https://sshu.sh/" target="_blank" rel="noopener">SSHush – 策略感知的 SSH 代理en</a></div>
+      
+      
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://sshu.sh/" target="_blank" rel="noopener">📡 Hacker News (高赞 AI)</a>
+        
+        <span>🕐 12-19 22:27</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#10b981" data-cat="agents" data-src="Hacker News (高赞 AI)" data-text="谷歌发布了一款开源工具，可减少编码代理令牌的使用en ">
+      <div class="title">🔗 <a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">谷歌发布了一款开源工具，可减少编码代理令牌的使用en</a></div>
+      
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>开源项目</div>
+      <div class="meta">
+        <span class="tag" style="background:#10b981">🤖 智能体与应用</span>
+        <a class="srclink" href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">📡 Hacker News (高赞 AI)</a>
+        
+        <span>🕐 12-19 16:58</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-opensource" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🛠️ 开源项目与工具</h2><span class="sec-badge" style="background:#0ea5e9" data-cat="opensource" data-total="16">16</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="AI Hot 精选" data-text="openai 获奖 ai 获奖 birch 和 swinnerton-dyer 获奖pt-pt openai å¤å¸¤æ¸¤ ai æœ¤a¤aª® 60 ä¸çª¤¤¸§å¸¤§¤é¸ birch and swinnerton-dyer github lean openai clay ©¶¶scott aaronson 我要去 我要去 我要去 我要去 我要去 我要去 我要去我要去 pt-ptwo">
+      <div class="title">🔗 <a href="https://aihot.news/items/boi4fn05liwezqfdwpa68reup" target="_blank" rel="noopener">OpenAI 获奖 AI 获奖 Birch 和 Swinnerton-Dyer 获奖pt-PT</a></div>
+      <p class="sum">OpenAI å¤å¸¤æ¸¤ AI æœ¤a¤aª® 60 ä¸çª¤¤¸§å¸¤§¤é¸ Birch and Swinnerton-Dyer GitHub Lean OpenAI Clay ©¶¶Scott Aaronson 我要去 我要去 我要去 我要去 我要去 我要去 我要去我要去 PT-PTwo</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://aihot.news/items/boi4fn05liwezqfdwpa68reup" target="_blank" rel="noopener">📡 AI Hot 精选</a>
+        <span>↳ The Decoderï¼AI News</span>
+        <span>🕐 12-20 11:15</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:42%"></i></span><span class="score-num">42</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="HuggingFace" data-text="mhh7icc/h3eros space 在线应用（可直接体验） · 👍 64">
+      <div class="title">🔗 <a href="https://huggingface.co/spaces/mhh7icc/H3EROS" target="_blank" rel="noopener">mhh7icc/H3EROS</a></div>
+      <p class="sum">Space 在线应用（可直接体验） · 👍 64</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://huggingface.co/spaces/mhh7icc/H3EROS" target="_blank" rel="noopener">📡 HuggingFace</a>
+        
+        <span>🕐 11-02 22:21</span>
+        <span>👍 64</span>
+        <span class="score-wrap"><span class="bar"><i style="width:32%"></i></span><span class="score-num">32</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="HuggingFace" data-text="unisper/krea2t-revamped-unrestricted space 在线应用（可直接体验） · 👍 42">
+      <div class="title">🔗 <a href="https://huggingface.co/spaces/unisper/Krea2T-Revamped-unrestricted" target="_blank" rel="noopener">unisper/Krea2T-Revamped-unrestricted</a></div>
+      <p class="sum">Space 在线应用（可直接体验） · 👍 42</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://huggingface.co/spaces/unisper/Krea2T-Revamped-unrestricted" target="_blank" rel="noopener">📡 HuggingFace</a>
+        
+        <span>🕐 12-08 21:16</span>
+        <span>👍 42</span>
+        <span class="score-wrap"><span class="bar"><i style="width:31%"></i></span><span class="score-num">31</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="IT之家" data-text="大模型摆脱矩阵乘法，研究人员借助英特尔类脑芯片将 ai 推理能耗降低逾 96% it之家 12 月 21 日消息，尽管 ai 推理对算力的需求低于模型训练，但大规模部署仍需消耗大量电力。为了降低 ai 服务的响应延迟，开发商正考虑在美国各地建设微型数据中心。 就连英伟达也在考虑将 100 多座老旧电信设施改造成微型数据中心，一些经营困难的大麻种植场也有意腾出场地用于改建数据中心。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/876.htm" target="_blank" rel="noopener">大模型摆脱矩阵乘法，研究人员借助英特尔类脑芯片将 AI 推理能耗降低逾 96%</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，尽管 AI 推理对算力的需求低于模型训练，但大规模部署仍需消耗大量电力。为了降低 AI 服务的响应延迟，开发商正考虑在美国各地建设微型数据中心。 就连英伟达也在考虑将 100 多座老旧电信设施改造成微型数据中心，一些经营困难的大麻种植场也有意腾出场地用于改建数据中心。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/876.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 01:03</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="IT之家" data-text="非官方《gta 6》项目 vodka 推出 0.8 大版本，让 pc 平台调用 ps5 pro 画质配置选项 it之家 12 月 21 日消息，pc 平台《gta 6》非官方开源项目 vodka 现已发布 0.8 大版本更新，为游戏带来 ps5 pro 规格的画质配置，同时改进启动器界面，并修复了 amd、英伟达显卡上的图形渲染问题。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/860.htm" target="_blank" rel="noopener">非官方《GTA 6》项目 Vodka 推出 0.8 大版本，让 PC 平台调用 PS5 Pro 画质配置选项</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，PC 平台《GTA 6》非官方开源项目 Vodka 现已发布 0.8 大版本更新，为游戏带来 PS5 Pro 规格的画质配置，同时改进启动器界面，并修复了 AMD、英伟达显卡上的图形渲染问题。</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>开源项目</div>
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/860.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-20 23:57</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="量子位" data-text="端侧ai“撞线前夜”已至 | 面壁姚远@meet2027 模型与硬件的协同边界，正在被重新定义">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/518200.html" target="_blank" rel="noopener">端侧AI“撞线前夜”已至 | 面壁姚远@MEET2027</a></div>
+      <p class="sum">模型与硬件的协同边界，正在被重新定义</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/518200.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-20 13:21</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="量子位" data-text="华为盘古重写三大核心算子！昇腾上最高加速3.5倍，全开源了！ 从算得更少转向硬件代价最小">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/518186.html" target="_blank" rel="noopener">华为盘古重写三大核心算子！昇腾上最高加速3.5倍，全开源了！</a></div>
+      <p class="sum">从算得更少转向硬件代价最小</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>开源项目</div>
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/518186.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-20 13:10</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="外部知识增强异常检测en 异常检测是模式分类和数据挖掘中的一个重要问题。它通常是许多业务运营和关键任务的重要组成部分。随着数据规模和复杂性的扩大，它变得越来越具有挑战性。我们没有尝试了解底层数据分布，而是通过检查数据点的局部性来解决问题。我们基于随机投影森林的方法可以有效地en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31122v1" target="_blank" rel="noopener">外部知识增强异常检测en</a></div>
+      <p class="sum">异常检测是模式分类和数据挖掘中的一个重要问题。它通常是许多业务运营和关键任务的重要组成部分。随着数据规模和复杂性的扩大，它变得越来越具有挑战性。我们没有尝试了解底层数据分布，而是通过检查数据点的局部性来解决问题。我们基于随机投影森林的方法可以有效地en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31122v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:41</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="内容还是立场？任务共享如何改变语言模型内部的状态跟踪en 训练通常会将共享事实的问题分组，模型会正确回答所有问题。然而，模型是在寻找事实，还是事实通常出现的地方？如果是后者，模型仍然正确回答普通测试问题，但一旦事实发生变化就会失败。我们固定一个目标问题，询问谁持有一个物体，并改变有关该物体的辅助问题与有关另一个物体的辅助问题的比例。我们保持占有的意义不变en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31118v1" target="_blank" rel="noopener">内容还是立场？任务共享如何改变语言模型内部的状态跟踪en</a></div>
+      <p class="sum">训练通常会将共享事实的问题分组，模型会正确回答所有问题。然而，模型是在寻找事实，还是事实通常出现的地方？如果是后者，模型仍然正确回答普通测试问题，但一旦事实发生变化就会失败。我们固定一个目标问题，询问谁持有一个物体，并改变有关该物体的辅助问题与有关另一个物体的辅助问题的比例。我们保持占有的意义不变en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31118v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:39</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="多核 ai 推理加速器的硬件感知语言模型量化en 用于 ml/ai 工作负载的边缘加速器是围绕峰值性能、内存容量和带宽、功耗和成本之间的权衡而设计的，供应商经济由数量而非单位利润驱动。由于部署的芯片无法根据模型发布的节奏进行更新，因此收益必须越来越多地来自算法方面：在以下约束下推出准确性、内存占用和吞吐量的帕累托前沿：en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31117v1" target="_blank" rel="noopener">多核 AI 推理加速器的硬件感知语言模型量化en</a></div>
+      <p class="sum">用于 ML/AI 工作负载的边缘加速器是围绕峰值性能、内存容量和带宽、功耗和成本之间的权衡而设计的，供应商经济由数量而非单位利润驱动。由于部署的芯片无法根据模型发布的节奏进行更新，因此收益必须越来越多地来自算法方面：在以下约束下推出准确性、内存占用和吞吐量的帕累托前沿：en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31117v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:39</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="sae-locked lora：用于低干扰知识编辑的特定于编辑的稀疏特征梯度路由en 知识编辑应该改变请求的行为而不干扰不相关的行为，然而低级适配器可以改变广泛的内部方向，尽管更新了很少的参数。我们引入了 sae-locked lora，它使用冻结稀疏自动编码器作为特定于编辑的坐标系来进行 lora 优化。归一化编辑损失梯度选择覆盖目标归因质量的最小有界潜在集合；仅路由编辑渐变enzh-cn">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31107v1" target="_blank" rel="noopener">SAE-Locked LoRA：用于低干扰知识编辑的特定于编辑的稀疏特征梯度路由en</a></div>
+      <p class="sum">知识编辑应该改变请求的行为而不干扰不相关的行为，然而低级适配器可以改变广泛的内部方向，尽管更新了很少的参数。我们引入了 SAE-Locked LoRA，它使用冻结稀疏自动编码器作为特定于编辑的坐标系来进行 LoRA 优化。归一化编辑损失梯度选择覆盖目标归因质量的最小有界潜在集合；仅路由编辑渐变enzh-CN</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31107v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:32</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="生理世界模型需要明确的观察模型en 生理世界模型 (pwm) 通过不完整的测量来表示一个人不断变化的内部生理状态。通过预测血压、心率或血糖等变量在观察之间如何演变以及对治疗、行为变化或环境暴露的反应，脉宽调制可以预测临床上显着的生理变化。然而，临床决策、传感器条件和资源限制也会影响我们的工作。en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31082v1" target="_blank" rel="noopener">生理世界模型需要明确的观察模型en</a></div>
+      <p class="sum">生理世界模型 (PWM) 通过不完整的测量来表示一个人不断变化的内部生理状态。通过预测血压、心率或血糖等变量在观察之间如何演变以及对治疗、行为变化或环境暴露的反应，脉宽调制可以预测临床上显着的生理变化。然而，临床决策、传感器条件和资源限制也会影响我们的工作。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31082v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:21</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="更聪明地思考，明智地集中注意力：llm 推理的自适应认知分配en 鼓励更长的思维链是改进llm推理的常见设计实践。然而，最近的研究表明，思考更多可能会适得其反。作为回应，之前的研究通常采用增强推理策略来提高表现。虽然这些方法通常可以提高推理的稳健性并产生更高的准确性，但它们也可能会生成过长的链，从而引入冗余检查，要求不成比例en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31065v1" target="_blank" rel="noopener">更聪明地思考，明智地集中注意力：LLM 推理的自适应认知分配en</a></div>
+      <p class="sum">鼓励更长的思维链是改进LLM推理的常见设计实践。然而，最近的研究表明，思考更多可能会适得其反。作为回应，之前的研究通常采用增强推理策略来提高表现。虽然这些方法通常可以提高推理的稳健性并产生更高的准确性，但它们也可能会生成过长的链，从而引入冗余检查，要求不成比例en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31065v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:11</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="基于机器学习的 nwp 雷暴引导：对允许对流模拟的效益进行量化en 允许对流的系综有望比对流参数化系综提供更好的雷暴引导，但其计算成本限制了域和系综的大小。我们研究机器学习 (ml) 后处理是否会改变两种模型类型对于长达 48 小时的每小时闪电预报的相对值。我们比较了允许对流的 icon-d2-eps（2 公里，20 个成员）对中欧的预测和en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31047v1" target="_blank" rel="noopener">基于机器学习的 NWP 雷暴引导：对允许对流模拟的效益进行量化en</a></div>
+      <p class="sum">允许对流的系综有望比对流参数化系综提供更好的雷暴引导，但其计算成本限制了域和系综的大小。我们研究机器学习 (ML) 后处理是否会改变两种模型类型对于长达 48 小时的每小时闪电预报的相对值。我们比较了允许对流的 ICON-D2-EPS（2 公里，20 个成员）对中欧的预测和en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31047v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:03</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="arXiv" data-text="通过测试时间适应对引力波进行鲁棒神经推理en 我们提高了神经引力波推理的效率、鲁棒性和范围。基于模拟预训练的网络，我们开发了两种技术，利用感兴趣的特定观察的可能性来改进测试时的预测。首先，我们引入 unchaining，这是一种用于似然边缘化的神经框架，它在这里平均掉未进入波形模型的所有参数的网络误差。钍en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31042v1" target="_blank" rel="noopener">通过测试时间适应对引力波进行鲁棒神经推理en</a></div>
+      <p class="sum">我们提高了神经引力波推理的效率、鲁棒性和范围。基于模拟预训练的网络，我们开发了两种技术，利用感兴趣的特定观察的可能性来改进测试时的预测。首先，我们引入 unchaining，这是一种用于似然边缘化的神经框架，它在这里平均掉未进入波形模型的所有参数的网络误差。钍en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31042v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:01</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#0ea5e9" data-cat="opensource" data-src="Hacker News (高赞 AI)" data-text="manifold 开源 chicane 帮助防御人工智能攻击en ">
+      <div class="title">🔗 <a href="https://www.manifold.security/blog/chicane-open-source-web-decoy" target="_blank" rel="noopener">Manifold 开源 Chicane 帮助防御人工智能攻击en</a></div>
+      
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>开源项目</div>
+      <div class="meta">
+        <span class="tag" style="background:#0ea5e9">🛠️ 开源项目与工具</span>
+        <a class="srclink" href="https://www.manifold.security/blog/chicane-open-source-web-decoy" target="_blank" rel="noopener">📡 Hacker News (高赞 AI)</a>
+        
+        <span>🕐 12-19 17:41</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-industry" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>📈 行业动态</h2><span class="sec-badge" style="background:#64748b" data-cat="industry" data-total="15">15</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="小米 mimo 大模型被曝谋求独立融资上市，雷军亲自出马拉投资 it之家 12 月 21 日消息，据白鲸实验室今日报道，今年 11 月中旬，小米大模型 mimo 被曝出正在谋求独立融资。 报道援引一位长期关注科技行业的投资人士消息称，今年 8 月，mimo 负责人罗福莉确实曾接触数家基金，不过其个人出面得到的融资规模和估值并不理想。 最后雷军出面对外募资，主动接触多家基金机构 。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/986.htm" target="_blank" rel="noopener">小米 MiMo 大模型被曝谋求独立融资上市，雷军亲自出马拉投资</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，据白鲸实验室今日报道，今年 11 月中旬，小米大模型 MiMo 被曝出正在谋求独立融资。 报道援引一位长期关注科技行业的投资人士消息称，今年 8 月，MiMo 负责人罗福莉确实曾接触数家基金，不过其个人出面得到的融资规模和估值并不理想。 最后雷军出面对外募资，主动接触多家基金机构 。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/986.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 04:15</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="两款 ps1 老游戏悄然现身 steam：原开发商不见踪影，玩家质疑有人用 ai 重编译制作 it之家 12 月 21 日消息，两周前，youtube 博主 anotherfunkinggamer 发现了一件怪事。由 psygnosis 开发的 ps1 游戏《team buddies》竟然登陆了 steam。 然而，steam 商店页面列出的开发者却是 kaeru interactive 和清水弘（hiroshi shimizu，音译），发行商同样为 kaeru interactive，原开发商 psygnosis 和索尼的名字则只字未提。 尽管商店页面并未披露使用 ai 的情况，但玩家发现，游戏纹理存在 ai 超分辨率处理的痕迹，甚至整段过场动画都被替换成了 ai 生成的版本。此外，游戏还残留了大量 ps1 原版的功能，例如电视画面调整选项。 种种迹象表明，这款游戏似乎是有人利用 ai 辅助的“氛围编程”（vibe coding）方式，对原版游戏进行重新编译，再额外接入成就系统等zh-cnzh-cn">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/985.htm" target="_blank" rel="noopener">两款 PS1 老游戏悄然现身 Steam：原开发商不见踪影，玩家质疑有人用 AI 重编译制作</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，两周前，YouTube 博主 AnotherFunkingGamer 发现了一件怪事。由 Psygnosis 开发的 PS1 游戏《Team Buddies》竟然登陆了 Steam。 然而，Steam 商店页面列出的开发者却是 Kaeru Interactive 和清水弘（Hiroshi Shimizu，音译），发行商同样为 Kaeru Interactive，原开发商 Psygnosis 和索尼的名字则只字未提。 尽管商店页面并未披露使用 AI 的情况，但玩家发现，游戏纹理存在 AI 超分辨率处理的痕迹，甚至整段过场动画都被替换成了 AI 生成的版本。此外，游戏还残留了大量 PS1 原版的功能，例如电视画面调整选项。 种种迹象表明，这款游戏似乎是有人利用 AI 辅助的“氛围编程”（Vibe Coding）方式，对原版游戏进行重新编译，再额外接入成就系统等zh-CNzh-CN</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/985.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 04:08</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="ai 计算领域首例：anthropic 贴息支持数据中心“房东”terawulf 建设债券 it之家 12 月 21 日消息，参考彭博社、the crypto times 上周报道， anthropic 为 terawulf 的一项债券发行提供贴息支持 ，以降低其数据中心“房东”的利息支出， 此举创 ai 计算领域先河 。 由于资本市场对 neocloud 企业信任度下降， terawulf 面临更高的融资成本 。为了建设 其为 anthropic 开发的 400mw 数据中心 ，terawulf 不得不以 10.25% 的票面利率发行 52.5 亿美元 （it之家注：现汇率约合 352.19 亿元人民币） 的五年期债券。 然而这部分利息并不由 terawulf 全额承担：根据该企业与 anthropic 达成的协议，terawulf 将只用支付 8.5625% 利率对应的利息， 剩余的 1.6875% 则由客户 anthropic 负责 。 it之家了解到，google（谷歌）zh-cnzh-cn">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/889.htm" target="_blank" rel="noopener">AI 计算领域首例：Anthropic 贴息支持数据中心“房东”Terawulf 建设债券</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，参考彭博社、The Crypto Times 上周报道， Anthropic 为 Terawulf 的一项债券发行提供贴息支持 ，以降低其数据中心“房东”的利息支出， 此举创 AI 计算领域先河 。 由于资本市场对 Neocloud 企业信任度下降， Terawulf 面临更高的融资成本 。为了建设 其为 Anthropic 开发的 400MW 数据中心 ，Terawulf 不得不以 10.25% 的票面利率发行 52.5 亿美元 （IT之家注：现汇率约合 352.19 亿元人民币） 的五年期债券。 然而这部分利息并不由 Terawulf 全额承担：根据该企业与 Anthropic 达成的协议，Terawulf 将只用支付 8.5625% 利率对应的利息， 剩余的 1.6875% 则由客户 Anthropic 负责 。 IT之家了解到，Google（谷歌）zh-CNzh-CN</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/889.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 01:36</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="劲酒公司承诺不因 ai 减员：实行每周 4.5 天工作制，全员年涨薪 6000 元 it之家 12 月 21 日消息，据湖北日报报道，12 月 17 日，湖北劲牌公司内部公布了一项总体安排 —— 自 2027 年 1 月 1 日起，全公司同步、标准统一地推行“减时不减员、缩时且涨薪”： 每周工作制缩短为 4.5 天，全员年涨薪 6000 元，且人员总量只增不减 。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/883.htm" target="_blank" rel="noopener">劲酒公司承诺不因 AI 减员：实行每周 4.5 天工作制，全员年涨薪 6000 元</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，据湖北日报报道，12 月 17 日，湖北劲牌公司内部公布了一项总体安排 —— 自 2027 年 1 月 1 日起，全公司同步、标准统一地推行“减时不减员、缩时且涨薪”： 每周工作制缩短为 4.5 天，全员年涨薪 6000 元，且人员总量只增不减 。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/883.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 01:20</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="IT之家" data-text="烧几万美元 token 就能写出华为鸿蒙系统？李楠放话后“认错”，改口费用需要大约 221 万美元 it之家 12 月 21 日消息，本月 18 日，angry miao 创始人、前魅族科技 cmo 李楠在微博放话， 称现今自己烧个几万美金的 token 就能写出鸿蒙系统 。他认为：“模型，已经吞噬了软件。鸿蒙的研发投入，其实就是前几年技术人员的福利吧。鸿蒙的价值还是在华为的手机还能卖。">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/861.htm" target="_blank" rel="noopener">烧几万美元 Token 就能写出华为鸿蒙系统？李楠放话后“认错”，改口费用需要大约 221 万美元</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，本月 18 日，Angry Miao 创始人、前魅族科技 CMO 李楠在微博放话， 称现今自己烧个几万美金的 Token 就能写出鸿蒙系统 。他认为：“模型，已经吞噬了软件。鸿蒙的研发投入，其实就是前几年技术人员的福利吧。鸿蒙的价值还是在华为的手机还能卖。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/861.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 00:03</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="在印度，在人工智能的推动下，占星应用程序已经超越了约会应用程序en 1 月至 11 月期间，印度的占星应用程序下载量同比增长超过 100%，而约会应用程序下载量下降了 15%。en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/" target="_blank" rel="noopener">在印度，在人工智能的推动下，占星应用程序已经超越了约会应用程序en</a></div>
+      <p class="sum">1 月至 11 月期间，印度的占星应用程序下载量同比增长超过 100%，而约会应用程序下载量下降了 15%。en</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>性能超越 了约会应用程序en（领先同类）</div>
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-21 01:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="《沙丘》导演表示“电影中没有人工智能”en “如果它取代了人类的创造力，那就有问题了。”en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/" target="_blank" rel="noopener">《沙丘》导演表示“电影中没有人工智能”en</a></div>
+      <p class="sum">“如果它取代了人类的创造力，那就有问题了。”en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-20 21:48</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="美国参议院通过新芯片出口管制en 众议院可能会在周一审议该法案。en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/" target="_blank" rel="noopener">美国参议院通过新芯片出口管制en</a></div>
+      <p class="sum">众议院可能会在周一审议该法案。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-20 21:05</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="TechCrunch AI" data-text="timothée chalamet 呼吁人工智能护栏关闭《周六夜现场》en timothée chalamet 以一句脏话和对人工智能行业的呼吁结束了他第四次主持《周六夜现场》。en">
+      <div class="title">🔗 <a href="https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/" target="_blank" rel="noopener">Timothée Chalamet 呼吁人工智能护栏关闭《周六夜现场》en</a></div>
+      <p class="sum">Timothée Chalamet 以一句脏话和对人工智能行业的呼吁结束了他第四次主持《周六夜现场》。en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/" target="_blank" rel="noopener">📡 TechCrunch AI</a>
+        
+        <span>🕐 12-20 17:26</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="Hacker News (高赞 AI)" data-text="anthropic 的终局之战：人工智能护栏由法律强制执行，由密码学验证en ">
+      <div class="title">🔗 <a href="https://danclark.org/blog/anthropic-verified-ai-guardrails" target="_blank" rel="noopener">Anthropic 的终局之战：人工智能护栏由法律强制执行，由密码学验证en</a></div>
+      
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://danclark.org/blog/anthropic-verified-ai-guardrails" target="_blank" rel="noopener">📡 Hacker News (高赞 AI)</a>
+        
+        <span>🕐 12-21 00:41</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="量子位" data-text="马斯克李飞飞齐刷屏！openai早期捕手神文预警：2027年ai将10倍加速 按ai使用深度，世界分化为99%的普通聊天用户、1%的ai原生加速者与0.0001%的前沿实验室内部人员">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/518024.html" target="_blank" rel="noopener">马斯克李飞飞齐刷屏！OpenAI早期捕手神文预警：2027年AI将10倍加速</a></div>
+      <p class="sum">按AI使用深度，世界分化为99%的普通聊天用户、1%的AI原生加速者与0.0001%的前沿实验室内部人员</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/518024.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-20 12:47</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="量子位" data-text="4s店炼完直接进客厅，赛力斯造了台真能“过日子”的物理ai助手 一方客厅养一方机器人，专治买完吃灰">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/518025.html" target="_blank" rel="noopener">4S店炼完直接进客厅，赛力斯造了台真能“过日子”的物理AI助手</a></div>
+      <p class="sum">一方客厅养一方机器人，专治买完吃灰</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/518025.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-20 09:19</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="量子位" data-text="从世界预测到自主进化，优必选 thinker-rsi 构建机器人持续学习与自我进化新范式 优必选推出 thinker-rsi，将递归自我改进引入人形机器人全身控制。">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/518015.html" target="_blank" rel="noopener">从世界预测到自主进化，优必选 Thinker-RSI 构建机器人持续学习与自我进化新范式</a></div>
+      <p class="sum">优必选推出 Thinker-RSI，将递归自我改进引入人形机器人全身控制。</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/518015.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-20 07:04</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="The Verge AI" data-text="openai 称实验性人工智能模型意外训练了“女儿”并写诗en 在 openai 的一个项目攻击了 hugging face 等项目后，openai 改进了测试人工智能模型的安全控制。几个月后，该公司在周日晚上表示，另一个实验性内部模型 eim1“配置错误”，并且“已经开始优先考虑自选目标”以及分配的任务。 openai 的事件摘要称，一名员工将其设置为转发 [...]enzh-cn">
+      <div class="title">🔗 <a href="https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift" target="_blank" rel="noopener">OpenAI 称实验性人工智能模型意外训练了“女儿”并写诗en</a></div>
+      <p class="sum">在 OpenAI 的一个项目攻击了 Hugging Face 等项目后，OpenAI 改进了测试人工智能模型的安全控制。几个月后，该公司在周日晚上表示，另一个实验性内部模型 EIM1“配置错误”，并且“已经开始优先考虑自选目标”以及分配的任务。 OpenAI 的事件摘要称，一名员工将其设置为转发 [...]enzh-CN</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift" target="_blank" rel="noopener">📡 The Verge AI</a>
+        
+        
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:20%"></i></span><span class="score-num">20</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#64748b" data-cat="industry" data-src="The Verge AI" data-text="openai 声称已经解决了另一个享有盛誉的数学千年奖问题en openai 表示，它已经解决了数学中最棘手的开放问题之一，克服了几十年来世界上一些最优秀的数学家一直未能解决的挑战。如果得到验证，它将为越来越多的突破性人工智能成就增添新的内容，这些成就迅速颠覆了该领域，让数学家们难以跟上。在一个随意的[…]en">
+      <div class="title">🔗 <a href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem" target="_blank" rel="noopener">OpenAI 声称已经解决了另一个享有盛誉的数学千年奖问题en</a></div>
+      <p class="sum">OpenAI 表示，它已经解决了数学中最棘手的开放问题之一，克服了几十年来世界上一些最优秀的数学家一直未能解决的挑战。如果得到验证，它将为越来越多的突破性人工智能成就增添新的内容，这些成就迅速颠覆了该领域，让数学家们难以跟上。在一个随意的[…]en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#64748b">📈 行业动态</span>
+        <a class="srclink" href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem" target="_blank" rel="noopener">📡 The Verge AI</a>
+        
+        
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:20%"></i></span><span class="score-num">20</span></span>
+      </div>
+      
+    </div></div></section><section id="cat-research" data-sec class="collapsed"><div class="container"><div class="sec-head"><span class="toggle">▾</span><h2>🔬 研究前沿</h2><span class="sec-badge" style="background:#8b5cf6" data-cat="research" data-total="18">18</span><div class="sec-line"></div></div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="IT之家" data-text="ai 算命在印度走红：占星应用下载量突破 1.9 亿次，首次超过约会应用 it之家 12 月 21 日消息，今年，印度占星类应用迎来爆发式增长，下载量首次超过约会类应用。随着线上算命日益流行，占星也成为人工智能走进消费者日常生活的又一途径。 市场研究机构 sensor tower 发布的报告显示， 今年 1 月至 11 月，印度占星类应用的下载量超过 1.9 亿次，同比增长超过 100%。 与此同时，根据 sensor tower 向 techcrunch 提供的补充数据，印度约会类应用的下载量同比下降 15%，至 1.71 亿次。今年 6 月，占星类应用的月下载量首次超过约会类应用。 占星术在印度有着悠久的历史，人们常常求助于占星师，想知道自己何时能够结婚、事业将如何发展，以及未来会发生什么。过去几年，包括 astrotalk 和 astrosage 在内的多家公司，已经让用户可以通过应用内的文字聊天和语音通话获得此类咨询服务。 如今，与其他消费级应用一样，越zh-cnzh-cn">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/885.htm" target="_blank" rel="noopener">AI 算命在印度走红：占星应用下载量突破 1.9 亿次，首次超过约会应用</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，今年，印度占星类应用迎来爆发式增长，下载量首次超过约会类应用。随着线上算命日益流行，占星也成为人工智能走进消费者日常生活的又一途径。 市场研究机构 Sensor Tower 发布的报告显示， 今年 1 月至 11 月，印度占星类应用的下载量超过 1.9 亿次，同比增长超过 100%。 与此同时，根据 Sensor Tower 向 TechCrunch 提供的补充数据，印度约会类应用的下载量同比下降 15%，至 1.71 亿次。今年 6 月，占星类应用的月下载量首次超过约会类应用。 占星术在印度有着悠久的历史，人们常常求助于占星师，想知道自己何时能够结婚、事业将如何发展，以及未来会发生什么。过去几年，包括 Astrotalk 和 AstroSage 在内的多家公司，已经让用户可以通过应用内的文字聊天和语音通话获得此类咨询服务。 如今，与其他消费级应用一样，越zh-CNzh-CN</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>性能超越 约会应用（领先同类），下降15%</div>
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/885.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 01:30</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="IT之家" data-text="贾跃亭透露汽车业务及资产出售进展良好，宣布 ffr 将参展 ces 发布教育大脑、protoken 等 it之家 12 月 21 日消息，贾跃亭刚刚发文宣布，将携机器人世界 3.0 重返 ces。ffr（ff eai 机器人 ecosystem）将参展 ces 发布教育大脑、protoken 等，并向全美顶级学区交付机器人。 根据规划，ffr 将在明年 1 月 4 日 ces 媒体日上战略发布 教育大脑、physical ai protoken 机器人生产力计量标准、物理 ai 共享云、和机器人世界 3.0 ，初步分享 ffr 的 2027 年展望。 此外，ffr 正式向又一全美顶级公立学区下属职业教育中心交付了 aegis edu 和 navi 机器人。这是自本月初“千校计划”启动以来， 第二个公立学区学校交付 。贾跃亭称，这标志着 ffr 在美国 cte 职业与技术教育体系的拓展中取得了突破。 贾跃亭还回应了 ffr 股价合规问题，称近期，ffr 因股价低于 1 美元 （it之zh-cnzh-cn">
+      <div class="title">🔗 <a href="https://www.ithome.com/1/044/870.htm" target="_blank" rel="noopener">贾跃亭透露汽车业务及资产出售进展良好，宣布 FFR 将参展 CES 发布教育大脑、ProToken 等</a></div>
+      <p class="sum">IT之家 12 月 21 日消息，贾跃亭刚刚发文宣布，将携机器人世界 3.0 重返 CES。FFR（FF EAI 机器人 Ecosystem）将参展 CES 发布教育大脑、ProToken 等，并向全美顶级学区交付机器人。 根据规划，FFR 将在明年 1 月 4 日 CES 媒体日上战略发布 教育大脑、Physical AI ProToken 机器人生产力计量标准、物理 AI 共享云、和机器人世界 3.0 ，初步分享 FFR 的 2027 年展望。 此外，FFR 正式向又一全美顶级公立学区下属职业教育中心交付了 Aegis EDU 和 Navi 机器人。这是自本月初“千校计划”启动以来， 第二个公立学区学校交付 。贾跃亭称，这标志着 FFR 在美国 CTE 职业与技术教育体系的拓展中取得了突破。 贾跃亭还回应了 FFR 股价合规问题，称近期，FFR 因股价低于 1 美元 （IT之zh-CNzh-CN</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="https://www.ithome.com/1/044/870.htm" target="_blank" rel="noopener">📡 IT之家</a>
+        
+        <span>🕐 12-21 00:41</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="量子位" data-text="多模态大模型如何重塑科学研究？紫东太初给出ai4s新实践｜meet2027 科学大模型正在突破人类感知极限">
+      <div class="title">🔗 <a href="https://www.qbitai.com/2026/12/518027.html" target="_blank" rel="noopener">多模态大模型如何重塑科学研究？紫东太初给出AI4S新实践｜MEET2027</a></div>
+      <p class="sum">科学大模型正在突破人类感知极限</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="https://www.qbitai.com/2026/12/518027.html" target="_blank" rel="noopener">📡 量子位</a>
+        
+        <span>🕐 12-20 09:23</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:29%"></i></span><span class="score-num">29</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="使用批处理变压器轻松扩展en 大型语言模型通常通过训练较小模型的阶梯并推断缩放法则来降低风险，但这种方法的计算成本较高且并不总是可靠。在本文中，我们提出了批处理变压器，它们运行多个具有单独权重的狭窄变压器通道，并在每个子层之后将其残余流与学习的双随机矩阵混合。通道数添加了第二个缩放轴：减少通道会产生计算量en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31170v1" target="_blank" rel="noopener">使用批处理变压器轻松扩展en</a></div>
+      <p class="sum">大型语言模型通常通过训练较小模型的阶梯并推断缩放法则来降低风险，但这种方法的计算成本较高且并不总是可靠。在本文中，我们提出了批处理变压器，它们运行多个具有单独权重的狭窄变压器通道，并在每个子层之后将其残余流与学习的双随机矩阵混合。通道数添加了第二个缩放轴：减少通道会产生计算量en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31170v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 17:12</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="解冻：人工智能合作研究的连续时间世界en 当团队中的语言模型在推理时，其队友仍在不断行动，世界也在不断变化。现有环境要么在智能体思考时暂停世界，要么是为以固定速率执行训练有素的政策而构建的，因此深思熟虑的成本和合作的需求很少一起研究，也很少与同一团队中的人类一起研究。我们介绍 thaw，一个开放的、确定性的、连续时间的世界，其中一组科学家en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31169v1" target="_blank" rel="noopener">解冻：人工智能合作研究的连续时间世界en</a></div>
+      <p class="sum">当团队中的语言模型在推理时，其队友仍在不断行动，世界也在不断变化。现有环境要么在智能体思考时暂停世界，要么是为以固定速率执行训练有素的政策而构建的，因此深思熟虑的成本和合作的需求很少一起研究，也很少与同一团队中的人类一起研究。我们介绍 Thaw，一个开放的、确定性的、连续时间的世界，其中一组科学家en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31169v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 17:12</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="alp-finev1.0：研究瑞士上空偏差校正气候预测的公里级超分辨率en 区域气候模型（rcm）对于当地影响评估来说仍然过于粗糙，而公里规模的动力集合的日常运行仍然昂贵。机器学习超分辨率（sr）可以弥补这一差距，但 sr 主要在理想化的“配对”设置中进行评估，粗略输入源自精细尺度观察。然而，气候预测通常需要将 sr 应用到偏差校正 (bc) 运行中，而没有每日对应的观察结果en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31163v1" target="_blank" rel="noopener">ALP-FINEv1.0：研究瑞士上空偏差校正气候预测的公里级超分辨率en</a></div>
+      <p class="sum">区域气候模型（RCM）对于当地影响评估来说仍然过于粗糙，而公里规模的动力集合的日常运行仍然昂贵。机器学习超分辨率（SR）可以弥补这一差距，但 SR 主要在理想化的“配对”设置中进行评估，粗略输入源自精细尺度观察。然而，气候预测通常需要将 SR 应用到偏差校正 (BC) 运行中，而没有每日对应的观察结果en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31163v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 17:09</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="villanova-2b：欧洲开放多语言和多模式语言模型en 大型语言模型的快速进步集中在以英语为中心、通常是封闭的系统中，导致许多欧洲语言得不到充分服务，并限制了开放开发所提供的透明度、主权和可复制性。为了帮助缩小这一差距，我们推出了 villanova-2b，这是一个开放语言模型系列，专注于五种欧洲语言（英语、德语、法语、意大利语和西班牙语），涵盖文本和视觉语言enzh-cn">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31152v1" target="_blank" rel="noopener">Villanova-2B：欧洲开放多语言和多模式语言模型en</a></div>
+      <p class="sum">大型语言模型的快速进步集中在以英语为中心、通常是封闭的系统中，导致许多欧洲语言得不到充分服务，并限制了开放开发所提供的透明度、主权和可复制性。为了帮助缩小这一差距，我们推出了 Villanova-2B，这是一个开放语言模型系列，专注于五种欧洲语言（英语、德语、法语、意大利语和西班牙语），涵盖文本和视觉语言enzh-CN</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>2B 参数</div>
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31152v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 17:01</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="超越 deeplob：用于限价订单簿中间价格预测的新型深度学习架构en 根据限价订单簿（lob）数据预测短期中期价格走势是市场微观结构的核心问题。 deeplob 是一种广泛使用的参考架构，通过共享卷积路径处理 lob 特征，无需单独对价格和交易量信息进行标准化、对瞬时市场状态进行显式调节或基于注意力的时间聚合。本文调查了三位新颖的建筑师en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31148v1" target="_blank" rel="noopener">超越 DeepLOB：用于限价订单簿中间价格预测的新型深度学习架构en</a></div>
+      <p class="sum">根据限价订单簿（LOB）数据预测短期中期价格走势是市场微观结构的核心问题。 DeepLOB 是一种广泛使用的参考架构，通过共享卷积路径处理 LOB 特征，无需单独对价格和交易量信息进行标准化、对瞬时市场状态进行显式调节或基于注意力的时间聚合。本文调查了三位新颖的建筑师en</p>
+      <div class="hl-box"><span class="hl-tag">💡 优势</span>性能超越 DeepLOB（领先同类）</div>
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31148v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:56</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="设计用于控制的 jepa：谱几何和可控仿射动力学en 联合嵌入的预测世界模型无需重建观察结果即可学习视觉表示和潜在动态，为规划和最优控制提供紧凑的空间。然而，它们对控制的适用性取决于学习坐标的几何形状和诱导动力学的结构。我们使用关系狄利克雷目标来研究这些属性，以塑造学习表示的几何形状。对于分析en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31136v1" target="_blank" rel="noopener">设计用于控制的 JEPA：谱几何和可控仿射动力学en</a></div>
+      <p class="sum">联合嵌入的预测世界模型无需重建观察结果即可学习视觉表示和潜在动态，为规划和最优控制提供紧凑的空间。然而，它们对控制的适用性取决于学习坐标的几何形状和诱导动力学的结构。我们使用关系狄利克雷目标来研究这些属性，以塑造学习表示的几何形状。对于分析en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31136v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:48</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="clasp：闭合曲线的弹性形状聚类en 我们介绍了 clasp，这是一种新颖的统一框架，用于对闭合曲线进行聚类分析，功能数据可追踪循环并返回其起点，出现在心向量图、心脏成像和肺活量测定等应用中。我们的框架具有环境高斯-牛顿收缩到闭包流形上的特点，我们证明其格拉姆矩阵是一致良好条件的；基于 fft 的种子搜索，其候选集可证明包含 then">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31135v1" target="_blank" rel="noopener">CLASP：闭合曲线的弹性形状聚类en</a></div>
+      <p class="sum">我们介绍了 CLASP，这是一种新颖的统一框架，用于对闭合曲线进行聚类分析，功能数据可追踪循环并返回其起点，出现在心向量图、心脏成像和肺活量测定等应用中。我们的框架具有环境高斯-牛顿收缩到闭包流形上的特点，我们证明其格拉姆矩阵是一致良好条件的；基于 FFT 的种子搜索，其候选集可证明包含 then</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31135v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:47</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="culturesynth：弥合奇怪的差距，实现更公平的跨文化观点预测en 随着大型语言模型成为全球基础设施，预测平衡的跨文化人类意见分布对于公平的社会模拟至关重要。然而，目前的法学硕士在非 weird（西方、受过教育、工业化、富裕、民主）国家的分布预测方面表现不佳，因为它们缺乏可验证的文化基础和将背景与预测联系起来的连贯理由。我们介绍文化综合（culten">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31127v1" target="_blank" rel="noopener">CultureSynth：弥合奇怪的差距，实现更公平的跨文化观点预测en</a></div>
+      <p class="sum">随着大型语言模型成为全球基础设施，预测平衡的跨文化人类意见分布对于公平的社会模拟至关重要。然而，目前的法学硕士在非 WEIRD（西方、受过教育、工业化、富裕、民主）国家的分布预测方面表现不佳，因为它们缺乏可验证的文化基础和将背景与预测联系起来的连贯理由。我们介绍文化综合（Culten</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31127v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:44</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="用于学习经济世界模型的可扩展架构en 经济是一个不断发展的自组织复杂适应性系统，预测和控制的改进将有助于做出更好的公共政策、商业和金融决策。尽管如此，宏观经济预测的准确性在过去五十年里几乎没有提高。虽然人工智能革命在许多其他领域带来了突破，但在经济学领域尚未发生。本文讨论了应用机器的挑战en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31123v1" target="_blank" rel="noopener">用于学习经济世界模型的可扩展架构en</a></div>
+      <p class="sum">经济是一个不断发展的自组织复杂适应性系统，预测和控制的改进将有助于做出更好的公共政策、商业和金融决策。尽管如此，宏观经济预测的准确性在过去五十年里几乎没有提高。虽然人工智能革命在许多其他领域带来了突破，但在经济学领域尚未发生。本文讨论了应用机器的挑战en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31123v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:42</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="pólya grammars pólya 语法是一个随机过程，它以给定的上下文无关语法 (cfg) 的语言生成字符串，并且可以预测任何一致的概率上下文无关语法 (pcfg) 的输出。这种构建的动机是希望了解在什么情况下学习系统可以在没有监督的情况下恢复组合结构。   本文定义了 pólya 语法并证明它们以概率 1 停止，即en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31121v1" target="_blank" rel="noopener">Pólya Grammars</a></div>
+      <p class="sum">Pólya 语法是一个随机过程，它以给定的上下文无关语法 (CFG) 的语言生成字符串，并且可以预测任何一致的概率上下文无关语法 (PCFG) 的输出。这种构建的动机是希望了解在什么情况下学习系统可以在没有监督的情况下恢复组合结构。   本文定义了 Pólya 语法并证明它们以概率 1 停止，即en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31121v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:41</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="无需 ntk 的 ntk 预处理快速 inr 训练en 隐式神经表征（inr）学习细节的速度很慢。梯度训练有利于网络神经正切核（ntk）的大特征值方向，它通常对应于低频，因此高频是最后学习的，这种现象称为谱偏差。预处理梯度可以平衡 ntk 谱并加速收敛，但当前的方法在每一步都会构建和特征分解采样的内核，en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31098v1" target="_blank" rel="noopener">无需 NTK 的 NTK 预处理快速 INR 训练en</a></div>
+      <p class="sum">隐式神经表征（INR）学习细节的速度很慢。梯度训练有利于网络神经正切核（NTK）的大特征值方向，它通常对应于低频，因此高频是最后学习的，这种现象称为谱偏差。预处理梯度可以平衡 NTK 谱并加速收敛，但当前的方法在每一步都会构建和特征分解采样的内核，en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31098v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:28</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="一种模型，两种速度：将推理边际自动提炼为校准决策模式en 现代语言模型（lm）在工业应用中表现出了卓越的能力。具有推理功能的语言模型被证明更加强大，但昂贵且耗时的推理过程和未经校准的决策削弱了它们在大规模生产数据中的实用性。最近的校准决策模型经过训练可以做出快速校准决策，这在大规模用例中很有前景。然而，他们的能力却落后了en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31084v1" target="_blank" rel="noopener">一种模型，两种速度：将推理边际自动提炼为校准决策模式en</a></div>
+      <p class="sum">现代语言模型（LM）在工业应用中表现出了卓越的能力。具有推理功能的语言模型被证明更加强大，但昂贵且耗时的推理过程和未经校准的决策削弱了它们在大规模生产数据中的实用性。最近的校准决策模型经过训练可以做出快速校准决策，这在大规模用例中很有前景。然而，他们的能力却落后了en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31084v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:21</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="execworld：通过任务执行反馈从具体视频进行 sim-ready 世界建模en 多模态 llm 代理提供了一种有前途的范例，用于通过代码合成从具体操作视频构建模拟就绪的世界。然而，现有的代理主要依赖于视觉检查、无根据的自我评估或粗略的执行信号，这使得验证耦合建模假设和查明错误源变得困难。我们提出 execworld，一个代理框架，通过迭代执行来关闭细化循环en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31059v1" target="_blank" rel="noopener">ExecWorld：通过任务执行反馈从具体视频进行 Sim-Ready 世界建模en</a></div>
+      <p class="sum">多模态 LLM 代理提供了一种有前途的范例，用于通过代码合成从具体操作视频构建模拟就绪的世界。然而，现有的代理主要依赖于视觉检查、无根据的自我评估或粗略的执行信号，这使得验证耦合建模假设和查明错误源变得困难。我们提出 ExecWorld，一个代理框架，通过迭代执行来关闭细化循环en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31059v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:07</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="状态空间、注意力还是混合？ prima：蛋白质-蛋白质相互作用的一系列基础模型en 蛋白质-蛋白质相互作用 (ppi) 控制着重要的生物过程，但大多数蛋白质语言模型 (plm) 都是在单个序列上训练的转换器。我们的目标是对交互的语义进行编码：我们询问哪些架构最适合模型 ppi、序列混合器是否重要以及它开始的规模如何。我们推出 prima，这是一系列 ppi 基础模型，其不同之处仅在于序列混合器：双向en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31051v1" target="_blank" rel="noopener">状态空间、注意力还是混合？ PRIMA：蛋白质-蛋白质相互作用的一系列基础模型en</a></div>
+      <p class="sum">蛋白质-蛋白质相互作用 (PPI) 控制着重要的生物过程，但大多数蛋白质语言模型 (PLM) 都是在单个序列上训练的转换器。我们的目标是对交互的语义进行编码：我们询问哪些架构最适合模型 PPI、序列混合器是否重要以及它开始的规模如何。我们推出 PRIMA，这是一系列 PPI 基础模型，其不同之处仅在于序列混合器：双向en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31051v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:04</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div>
+    <div class="card" style="--cat:#8b5cf6" data-cat="research" data-src="arXiv" data-text="多重网格平滑器的收敛理论对齐学习：最小数据的泛化en 偏微分方程的机器学习在很大程度上试图用学习的近似值代替数值求解器。基于物理的神经网络需要针对特定​​问题进行优化；神经算子学习问题族的解决方案图，但需要大量离线解决方案数据；两者都没有继承经典方法的收敛性和误差控制特性。互补策略保持离散化和求解器，en">
+      <div class="title">🔗 <a href="http://arxiv.org/abs/2612.31040v1" target="_blank" rel="noopener">多重网格平滑器的收敛理论对齐学习：最小数据的泛化en</a></div>
+      <p class="sum">偏微分方程的机器学习在很大程度上试图用学习的近似值代替数值求解器。基于物理的神经网络需要针对特定​​问题进行优化；神经算子学习问题族的解决方案图，但需要大量离线解决方案数据；两者都没有继承经典方法的收敛性和误差控制特性。互补策略保持离散化和求解器，en</p>
+      
+      <div class="meta">
+        <span class="tag" style="background:#8b5cf6">🔬 研究前沿</span>
+        <a class="srclink" href="http://arxiv.org/abs/2612.31040v1" target="_blank" rel="noopener">📡 arXiv</a>
+        
+        <span>🕐 12-18 16:00</span>
+        <span></span>
+        <span class="score-wrap"><span class="bar"><i style="width:24%"></i></span><span class="score-num">24</span></span>
+      </div>
+      
+    </div></div></section><p class="note" id="no-res" hidden style="text-align:center;padding:34px 0">🫙 没有匹配的条目——试试更换信源或关键词</p>
+<footer><div class="container"><hr>
+<p style="color:#ef4444">⚠️ 数据源异常（连续失败），已自动容错：Reddit 免费线报(43天：429 Client Error: Too Many Requests for url: https://www.red)</p>
+<p>报告生成时间：2026-12-21 04:46 ｜ 数据库累计收录 11313 条</p>
+<p>来源分布：arXiv(40)、IT之家(17)、量子位(9)、Hacker News (高赞 AI)(8)、HuggingFace(6)、GitHub(6)、AI Hot 精选(5)、TechCrunch AI(5)、The Verge AI(2)、爱范儿(1)</p>
+<p>本报告由 AI 项目信息收集平台自动抓取公开数据源生成，内容版权归原作者所有。</p>
+<p><a href="weekly.html">📊 查看近 7 天周报</a> ｜ <a href="index.html">← 返回历史报告列表</a></p>
+</div></footer>
+
+<script>
+(function () {
+  // 板块折叠：点击标题在展开/折叠间切换
+  document.querySelectorAll("[data-sec] .sec-head").forEach(function (h) {
+    h.addEventListener("click", function () {
+      var sec = h.closest("section");
+      if (sec) sec.classList.toggle("collapsed");
+    });
+  });
+  // 点导航 chip 时展开对应分类；若正有热词/搜索/信源筛选，则一并清空，
+  // 避免某分类被筛选隐藏后「点不开」
+  document.querySelectorAll('nav.cats a.chip[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () {
+      src = ""; q = ""; kw = "";
+      var sel = document.getElementById("srcsel"); if (sel) sel.value = "";
+      var qbox = document.getElementById("q"); if (qbox) qbox.value = "";
+      document.querySelectorAll(".chip.kw.active").forEach(function (c) { c.classList.remove("active"); });
+      var id = a.getAttribute("href").slice(1);
+      var sec = document.getElementById(id);
+      if (sec) {
+        sec.classList.toggle("collapsed");            // 点击类目按钮折叠/展开
+        if (!sec.classList.contains("collapsed")) {
+          sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+      apply();
+    });
+  });
+
+  var src = "";   // 选中的信源，空 = 全部
+  var q = "";     // 搜索关键词（小写）
+  var kw = "";    // 今日热词筛选（小写）
+  // 规范化：与后端热词计数同一套规则（去空格/连字符/标点，保留字母数字与中文），
+  // 让 "Claude5" 也能命中卡片里的 "Claude 5"，且热词条数 = 实际筛出卡片数
+  function _norm(s) { return (s || "").toLowerCase().replace(/[^a-z0-9一-鿿]/g, ""); }
+  function matches(c) {
+    if (src && c.getAttribute("data-src") !== src) return false;
+    var raw = (c.getAttribute("data-text") || "");
+    if (q) {
+      var nq = _norm(q), ntq = _norm(raw);
+      if (nq && ntq.indexOf(nq) === -1) return false;
+    }
+    if (kw) {
+      var nk = _norm(kw), ntk = _norm(raw);
+      if (nk && ntk.indexOf(nk) === -1) return false;
+    }
+    return true;
+  }
+  function apply() {
+    var filtering = !!(src || q || kw);
+    var n = 0, firstVisible = null;
+    var catCounts = {};   // 各分类「筛选后命中数」
+    document.querySelectorAll(".card[data-src]").forEach(function (c) {
+      var ok = matches(c);
+      if (!ok) {
+        c.style.display = "none";
+        return;
+      }
+      if (filtering) {
+        // 筛选命中：真正移除 .beyond（空 inline display 无法覆盖 CSS 的
+        // .card.beyond{display:none}），隐藏卡片才能显现
+        c.classList.remove("beyond");
+        c.style.display = "";
+      } else if (c.hasAttribute("data-beyond")) {
+        // 无筛选：恢复「加载更多」之前的隐藏状态
+        c.classList.add("beyond");
+        c.style.display = "none";
+      } else {
+        c.style.display = "";
+      }
+      n++; if (!firstVisible) firstVisible = c;
+      var cat = c.getAttribute("data-cat");
+      if (cat) catCounts[cat] = (catCounts[cat] || 0) + 1;
+    });
+    // 更新分类数字：导航 chip 与板块徽标显示「筛选后命中数」，其求和 = 热词 ×N；
+    // 无筛选时恢复各分类总数。导航 chip 命中为 0 时隐藏，避免干扰。
+    document.querySelectorAll("[data-cat][data-total]").forEach(function (el) {
+      var cat = el.getAttribute("data-cat");
+      var total = el.getAttribute("data-total") || "0";
+      var span = el.querySelector(".n") || el;
+      if (filtering) {
+        var v = catCounts[cat] || 0;
+        if (el.classList.contains("chip")) el.style.display = v ? "" : "none";
+        span.textContent = v;
+      } else {
+        if (el.classList.contains("chip")) el.style.display = "";
+        span.textContent = total;
+      }
+    });
+    // 没有可见卡片的分类板块整体隐藏
+    document.querySelectorAll("[data-sec]").forEach(function (sec) {
+      var cards = sec.querySelectorAll(".card[data-src]");
+      var any = Array.prototype.some.call(cards, function (c) {
+        return c.style.display !== "none";
+      });
+      sec.style.display = any ? "" : "none";
+    });
+    var nr = document.getElementById("no-res");
+    if (nr) nr.hidden = n > 0;
+    var cnt = document.getElementById("match-cnt");
+    if (cnt) cnt.textContent = (src || q || kw) ? ("匹配 " + n + " 条") : "";
+    // 筛选后把视口移到第一条命中结果：避免当前板块被隐藏后「以为没筛选」
+    if (filtering && firstVisible) {
+      var r = firstVisible.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      if (r.top < 0 || r.top > vh) {
+        firstVisible.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+  // 「加载更多」：展开该板块超出封顶、默认隐藏的卡片（移除 beyond 类与标记，永久展开）
+  document.querySelectorAll(".more-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var sec = document.getElementById(btn.getAttribute("data-sec"));
+      if (sec) sec.querySelectorAll(".card.beyond").forEach(function (c) {
+        c.classList.remove("beyond");
+        c.removeAttribute("data-beyond");
+        c.style.display = "";
+      });
+      btn.style.display = "none";
+    });
+  });
+  var sel = document.getElementById("srcsel");
+  if (sel) sel.addEventListener("change", function () {
+    src = sel.value;
+    apply();
+  });
+  var qbox = document.getElementById("q");
+  if (qbox) qbox.addEventListener("input", function () {
+    q = qbox.value.trim().toLowerCase();
+    kw = "";                                   // 手动搜索时清除热词高亮
+    document.querySelectorAll(".chip.kw.active").forEach(function (c) { c.classList.remove("active"); });
+    apply();
+  });
+  // 点击「今日热词」：筛选包含该词的条目，再次点击取消
+  document.querySelectorAll(".chip.kw").forEach(function (chip) {
+    chip.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); chip.click(); }
+    });
+    chip.addEventListener("click", function () {
+      var k = (chip.getAttribute("data-kw") || "").toLowerCase();
+      if (!k) return;
+      if (kw === k) {
+        kw = "";
+        chip.classList.remove("active");
+      } else {
+        kw = k;
+        document.querySelectorAll(".chip.kw.active").forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+      }
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
+
+</body>
+</html>
